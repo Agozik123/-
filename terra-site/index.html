@@ -1,445 +1,474 @@
 <!DOCTYPE html>
-<html lang="kk">
+<html lang="ru">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>TERRA Construction Kazakhstan</title>
-<meta name="description" content="TERRA Construction Kazakhstan — құрылыс, жобалау, консалтинг. EST. 2019">
+<meta name="description" content="TERRA Construction Kazakhstan — строительство, проектирование, консалтинг. Строим то, что стоит годами. EST. 2019">
+<meta name="theme-color" content="#0E1F3A">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
+/* Цвета и шрифты — по брендбуку TERRA */
 :root{
-  --bg:#0d0c0a;
-  --bg-2:#151310;
-  --card:#1b1814;
-  --line:rgba(232,220,198,.14);
-  --sand:#e8dcc6;
-  --sand-dim:rgba(232,220,198,.62);
-  --gold:#d6b07a;
-  --terra:#c4693d;
-  --serif:'Cormorant Garamond',Georgia,serif;
+  --navy:#0E1F3A;      /* TERRA Navy — основной */
+  --deep:#0A1628;      /* Deep Navy */
+  --gold:#C6A36A;      /* TERRA Gold — акцент */
+  --black:#121212;     /* TERRA Black */
+  --ivory:#F5F1E8;     /* Ivory — фон */
+  --line:rgba(245,241,232,.13);
+  --text-dim:rgba(245,241,232,.66);
+  --serif:'Lora',Georgia,serif;
   --sans:'Montserrat',system-ui,sans-serif;
   --ease:cubic-bezier(.22,1,.36,1);
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;overflow-x:clip}
-body{overflow-x:clip}
-body{background:var(--bg);color:var(--sand);font-family:var(--sans);font-weight:300;line-height:1.6;overflow-x:hidden}
+body{background:var(--navy);color:var(--ivory);font-family:var(--sans);font-weight:300;line-height:1.65;overflow-x:clip}
 img,video{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
 .container{width:min(1200px,100% - 32px);margin-inline:auto}
 section{position:relative}
 
-/* grain */
-body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:999;opacity:.05;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+/* ---------- LOGO ---------- */
+.logo{display:block;overflow:visible}
+.logo .ln,.logo .word{fill:url(#shine)}
+.logo .word{font-family:var(--serif);font-weight:400;letter-spacing:.14em}
 
 /* ---------- LOADER ---------- */
-.loader{position:fixed;inset:0;z-index:1000;background:var(--bg);display:grid;place-items:center;transition:opacity .9s var(--ease),visibility .9s}
+.loader{position:fixed;inset:0;z-index:1000;background:var(--deep);display:grid;place-items:center;transition:opacity .9s var(--ease),visibility .9s}
 .loader.done{opacity:0;visibility:hidden}
-.loader .logo{width:140px}
-.loader .logo .bar{transform-origin:bottom;animation:grow 1.1s var(--ease) both}
-.loader .logo .word{opacity:0;animation:fade .8s .9s ease forwards}
+.loader .logo{width:130px}
+.loader .ln{transform-box:fill-box;transform-origin:bottom;animation:grow 1.1s var(--ease) both}
+.loader .word{opacity:0;animation:fade .8s .9s ease forwards}
 .loader-line{position:absolute;bottom:18%;width:160px;height:1px;background:var(--line);overflow:hidden}
 .loader-line::after{content:"";position:absolute;inset:0;background:var(--gold);transform:translateX(-100%);animation:load 1.6s var(--ease) forwards}
 @keyframes grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
 @keyframes fade{to{opacity:1}}
 @keyframes load{to{transform:translateX(0)}}
 
-/* ---------- LOGO ---------- */
-.logo{display:block;overflow:visible}
-.logo .bar{fill:url(#shine)}
-.logo .word{fill:url(#shine);font-family:var(--sans);font-weight:500;letter-spacing:.18em}
-
 /* ---------- NAV ---------- */
-.nav{position:fixed;top:0;left:0;right:0;z-index:50;padding:18px 0;transition:background .4s,padding .4s,backdrop-filter .4s}
-.nav.scrolled{background:rgba(13,12,10,.78);backdrop-filter:blur(14px);padding:12px 0;border-bottom:1px solid var(--line)}
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;padding:18px 0;transition:background .4s,padding .4s}
+.nav.scrolled{background:rgba(10,22,40,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:10px 0;border-bottom:1px solid var(--line)}
 .nav .container{display:flex;align-items:center;justify-content:space-between;gap:16px}
-.nav .logo{width:58px}
-.nav ul{display:flex;gap:34px;list-style:none;font-size:12px;letter-spacing:.2em;text-transform:uppercase}
-.nav ul a{position:relative;color:var(--sand-dim);transition:color .3s}
+.nav .logo{width:54px}
+.nav ul{display:flex;gap:32px;list-style:none;font-size:12px;letter-spacing:.2em;text-transform:uppercase}
+.nav ul a{position:relative;color:var(--text-dim);transition:color .3s}
 .nav ul a::after{content:"";position:absolute;left:0;bottom:-6px;width:100%;height:1px;background:var(--gold);transform:scaleX(0);transform-origin:right;transition:transform .4s var(--ease)}
-.nav ul a:hover{color:var(--sand)}
+.nav ul a:hover{color:var(--ivory)}
 .nav ul a:hover::after{transform:scaleX(1);transform-origin:left}
-.nav .cta{font-size:11px;letter-spacing:.2em;text-transform:uppercase;border:1px solid var(--gold);color:var(--gold);padding:10px 18px;border-radius:40px;transition:.3s}
-.nav .cta:hover{background:var(--gold);color:var(--bg)}
-@media(max-width:820px){.nav ul{display:none}}
-@media(max-width:480px){.hero .services{font-size:10px;letter-spacing:.14em;gap:10px 14px}.hero .services span{gap:14px}}
+.nav .cta{font-size:11px;letter-spacing:.2em;text-transform:uppercase;border:1px solid var(--gold);color:var(--gold);padding:10px 18px;transition:.3s}
+.nav .cta:hover{background:var(--gold);color:var(--navy)}
+@media(max-width:860px){.nav ul{display:none}}
 
 /* ---------- HERO ---------- */
-.hero{min-height:100svh;display:grid;place-items:center;text-align:center;overflow:hidden;padding:120px 0 80px}
-.hero-bg{position:absolute;inset:0;z-index:0;
-  background:radial-gradient(ellipse 60% 50% at 50% 45%,rgba(214,176,122,.16),transparent 70%),
-             radial-gradient(ellipse 80% 60% at 50% 120%,rgba(196,105,61,.22),transparent 70%)}
-.hero-grid{position:absolute;inset:0;z-index:0;opacity:.35;
-  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
-  background-size:64px 64px;mask-image:radial-gradient(ellipse at center,#000 10%,transparent 70%)}
+.hero{min-height:100svh;display:grid;place-items:center;text-align:center;overflow:hidden;padding:120px 0 90px;background:var(--deep)}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 55% 45% at 50% 42%,rgba(198,163,106,.14),transparent 70%),radial-gradient(ellipse 90% 60% at 50% 110%,rgba(14,31,58,1),transparent 70%)}
+/* Фирменная графика «Линии роста» */
+.growth{position:absolute;left:0;right:0;bottom:0;height:70%;display:flex;align-items:flex-end;justify-content:space-between;padding:0 2vw;opacity:.35;pointer-events:none;-webkit-mask-image:linear-gradient(to top,#000 20%,transparent);mask-image:linear-gradient(to top,#000 20%,transparent)}
+.growth i{width:1px;background:var(--gold);transform:scaleY(0);transform-origin:bottom;transition:transform 2.2s var(--ease)}
+.growth i.w{background:var(--ivory);opacity:.7}
+body.ready .growth i{transform:scaleY(1)}
 .hero-inner{position:relative;z-index:2}
-.hero .logo{width:min(300px,62vw);margin:0 auto 38px;filter:drop-shadow(0 0 40px rgba(214,176,122,.25))}
-.hero .logo .bar{transform-origin:bottom;transform:scaleY(0)}
-body.ready .hero .logo .bar{animation:grow 1.4s var(--ease) forwards}
-.hero .logo .word{opacity:0}
-body.ready .hero .logo .word{animation:fade 1s 1s ease forwards}
-.eyebrow{font-size:11px;letter-spacing:.45em;text-transform:uppercase;color:var(--gold)}
-.hero h1{font-family:var(--serif);font-weight:300;font-size:clamp(34px,6vw,76px);line-height:1.05;margin:18px 0 22px}
+.hero .logo{width:min(250px,56vw);margin:0 auto 34px;filter:drop-shadow(0 0 36px rgba(198,163,106,.28))}
+.hero .ln{transform-box:fill-box;transform-origin:bottom;transform:scaleY(0)}
+body.ready .hero .ln{animation:grow 1.4s var(--ease) forwards}
+.hero .word{opacity:0}
+body.ready .hero .word{animation:fade 1s 1s ease forwards}
+.eyebrow{font-size:11px;letter-spacing:.42em;text-transform:uppercase;color:var(--gold)}
+.hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(34px,5.6vw,72px);line-height:1.08;margin:18px 0 16px}
 .hero h1 em{font-style:italic;color:var(--gold)}
-.hero .services{display:flex;justify-content:center;flex-wrap:wrap;gap:12px 28px;font-size:13px;letter-spacing:.25em;text-transform:uppercase;color:var(--sand-dim)}
-.hero .services span{display:flex;align-items:center;gap:28px}
-.hero .services span+span::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--terra)}
-.hero .est{position:absolute;bottom:34px;left:0;right:0;display:flex;justify-content:space-between;width:min(1200px,100% - 32px);margin:auto;font-size:11px;letter-spacing:.3em;color:var(--sand-dim);z-index:2}
+.slogan{font-family:var(--serif);font-size:clamp(12px,1.3vw,15px);letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:26px}
+.slogan span{color:var(--text-dim)}
+.services{display:flex;justify-content:center;flex-wrap:wrap;gap:12px 26px;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--text-dim)}
+.services span{display:flex;align-items:center;gap:26px}
+.services span+span::before{content:"";width:4px;height:4px;background:var(--gold);transform:rotate(45deg)}
+@media(max-width:480px){.services{font-size:10px;letter-spacing:.12em;gap:10px 12px}.services span{gap:12px}}
+.est{position:absolute;bottom:30px;left:0;right:0;display:flex;justify-content:space-between;width:min(1200px,100% - 32px);margin:auto;font-size:11px;letter-spacing:.3em;color:var(--text-dim);z-index:2}
 .scroll-ind{display:flex;flex-direction:column;align-items:center;gap:8px}
-.scroll-ind i{width:1px;height:44px;background:linear-gradient(var(--gold),transparent);animation:drip 2s infinite}
+.scroll-ind i{width:1px;height:40px;background:linear-gradient(var(--gold),transparent);animation:drip 2s infinite}
 @keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 .hero-in{opacity:0;transform:translateY(30px)}
 body.ready .hero-in{animation:up 1.1s var(--ease) forwards}
-body.ready .hero-in.d1{animation-delay:1.2s}
-body.ready .hero-in.d2{animation-delay:1.35s}
-body.ready .hero-in.d3{animation-delay:1.5s}
-body.ready .hero-in.d4{animation-delay:1.8s}
+body.ready .d1{animation-delay:1.2s}body.ready .d2{animation-delay:1.35s}body.ready .d3{animation-delay:1.5s}body.ready .d4{animation-delay:1.65s}body.ready .d5{animation-delay:1.9s}
 @keyframes up{to{opacity:1;transform:none}}
 
 /* ---------- REVEAL ---------- */
 .reveal{opacity:0;transform:translateY(50px);transition:opacity 1.1s var(--ease),transform 1.1s var(--ease)}
 .reveal.left{transform:translateX(-60px)}
-.reveal.right{transform:translateX(60px)}
-.reveal.zoom{transform:scale(.92)}
+.reveal.zoom{transform:scale(.93)}
 .reveal.in{opacity:1;transform:none}
 .reveal[data-d="1"]{transition-delay:.12s}.reveal[data-d="2"]{transition-delay:.24s}.reveal[data-d="3"]{transition-delay:.36s}.reveal[data-d="4"]{transition-delay:.48s}
-.split .w{display:inline-block;overflow:hidden;vertical-align:top}
+.split .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em}
 .split .w>span{display:inline-block;transform:translateY(110%);transition:transform 1s var(--ease)}
 .split.in .w>span{transform:none}
 
-/* ---------- SECTION HEAD ---------- */
+/* ---------- COMMON ---------- */
 .pad{padding:clamp(80px,12vw,150px) 0}
+.light{background:var(--ivory);color:var(--navy)}
+.deep{background:var(--deep)}
 .head{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:56px;flex-wrap:wrap}
-.head h2,.h2{font-family:var(--serif);font-weight:300;font-size:clamp(38px,6vw,78px);line-height:1;letter-spacing:-.01em}
-.head h2 em,.h2 em{font-style:italic;color:var(--gold)}
-.num{font-size:11px;letter-spacing:.35em;color:var(--terra);text-transform:uppercase;margin-bottom:18px;display:flex;align-items:center;gap:14px}
-.num::before{content:"";width:34px;height:1px;background:var(--terra)}
-p.lead{font-size:clamp(15px,1.4vw,17px);color:var(--sand-dim);max-width:520px}
+.h2{font-family:var(--serif);font-weight:400;font-size:clamp(36px,5.6vw,68px);line-height:1.06}
+.h2 em{font-style:italic;color:var(--gold)}
+.light .h2 em{color:#9c7a43}
+.num{font-size:11px;letter-spacing:.35em;color:var(--gold);text-transform:uppercase;margin-bottom:18px;display:flex;align-items:center;gap:14px}
+.light .num{color:#9c7a43}
+.num::before{content:"";width:34px;height:1px;background:currentColor}
+p.lead{font-size:clamp(15px,1.4vw,17px);color:var(--text-dim);max-width:520px}
+.light p.lead{color:rgba(14,31,58,.72)}
 
-/* ---------- PLACEHOLDERS ---------- */
-.ph{position:relative;overflow:hidden;border-radius:18px;background:
-  linear-gradient(135deg,rgba(214,176,122,.10),rgba(196,105,61,.06) 50%,rgba(255,255,255,.02));
-  border:1px dashed rgba(214,176,122,.35);display:grid;place-items:center;text-align:center}
-.ph::before{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(232,220,198,.07) 50%,transparent 70%);transform:translateX(-100%);animation:sweep 3.8s infinite}
+/* ---------- PLACEHOLDERS (места под фото/видео) ---------- */
+.ph{position:relative;overflow:hidden;background:linear-gradient(135deg,rgba(198,163,106,.12),rgba(10,22,40,.4));border:1px dashed rgba(198,163,106,.45);display:grid;place-items:center;text-align:center}
+.light .ph{background:linear-gradient(135deg,rgba(14,31,58,.06),rgba(198,163,106,.14))}
+.ph::before{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(245,241,232,.08) 50%,transparent 70%);transform:translateX(-100%);animation:sweep 3.8s infinite}
 @keyframes sweep{to{transform:translateX(100%)}}
 .ph .tag{position:relative;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);display:flex;flex-direction:column;align-items:center;gap:12px;padding:16px}
-.ph .tag svg{width:34px;height:34px;stroke:var(--gold);fill:none;stroke-width:1.2;opacity:.8}
-.ph .tag small{letter-spacing:.1em;text-transform:none;color:var(--sand-dim);font-size:12px}
+.light .ph .tag{color:#9c7a43}
+.ph .tag svg{width:34px;height:34px;stroke:currentColor;fill:none;stroke-width:1.2;opacity:.85}
+.ph .tag small{letter-spacing:.06em;text-transform:none;color:var(--text-dim);font-size:12px}
+.light .ph .tag small{color:rgba(14,31,58,.6)}
 .ph img,.ph video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.fill{color:var(--gold);border-bottom:1px dashed rgba(214,176,122,.5)}
+.fill{color:var(--gold);border-bottom:1px dashed rgba(198,163,106,.6)}
+.light .fill{color:#9c7a43}
 
 /* ---------- ABOUT ---------- */
 .about-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(32px,6vw,90px);align-items:center}
 .about .ph{aspect-ratio:4/5}
-.about .frame{position:relative}
-.about .frame::after{content:"";position:absolute;inset:22px -22px -22px 22px;border:1px solid var(--line);border-radius:18px;z-index:-1}
-.about .badge{position:absolute;right:-26px;bottom:40px;width:120px;height:120px;border-radius:50%;background:var(--terra);color:var(--bg);display:grid;place-items:center;text-align:center;font-weight:600;font-size:11px;letter-spacing:.2em;animation:spin 18s linear infinite}
-.about .badge svg{position:absolute;inset:0}
-.about .badge b{font-family:var(--serif);font-size:30px;font-weight:500;letter-spacing:0;animation:spin 18s linear infinite reverse}
+.frame{position:relative}
+.frame::after{content:"";position:absolute;inset:22px -22px -22px 22px;border:1px solid rgba(14,31,58,.18);z-index:0;pointer-events:none}
+.badge{position:absolute;right:-26px;bottom:40px;width:124px;height:124px;border-radius:50%;background:var(--navy);display:grid;place-items:center;z-index:2;animation:spin 20s linear infinite}
+.badge svg{position:absolute;inset:0}
+.badge b{font-family:var(--serif);font-size:30px;font-weight:400;color:var(--gold);animation:spin 20s linear infinite reverse}
 @keyframes spin{to{transform:rotate(360deg)}}
-.about p{color:var(--sand-dim);margin-bottom:18px;font-size:16px}
+.about p{color:rgba(14,31,58,.78);margin-bottom:18px;font-size:16px}
 .about .h2{margin-bottom:30px}
 .pillrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
-.pill{border:1px solid var(--line);border-radius:40px;padding:9px 18px;font-size:12px;letter-spacing:.15em;text-transform:uppercase}
-@media(max-width:860px){.about-grid{grid-template-columns:1fr}.about .badge{right:10px}}
+.pill{border:1px solid rgba(14,31,58,.22);padding:9px 18px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:500}
+@media(max-width:860px){.about-grid{grid-template-columns:1fr}.badge{right:10px}}
 
 /* ---------- MARQUEE ---------- */
-.marquee{border-block:1px solid var(--line);padding:26px 0;overflow:hidden;background:var(--bg-2);position:relative}
-.marquee.alt{background:var(--terra);color:var(--bg);border:0;transform:rotate(-2deg) scale(1.04);margin:40px 0}
-.marquee.alt .logo .bar,.marquee.alt .logo .word{fill:var(--bg)}
-.track{display:flex;width:max-content;animation:mq 32s linear infinite}
+.marquee{border-block:1px solid var(--line);padding:24px 0;overflow:hidden;background:var(--deep)}
+.marquee.gold{background:var(--gold);color:var(--navy);border:0;transform:rotate(-2deg) scale(1.04);margin:40px 0;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.marquee.gold .logo .ln,.marquee.gold .logo .word{fill:var(--navy)}
+.track{display:flex;width:max-content;animation:mq 34s linear infinite}
 .marquee.rev .track{animation-direction:reverse}
 .marquee:hover .track{animation-play-state:paused}
-.track .item{display:flex;align-items:center;gap:34px;padding-right:34px;white-space:nowrap;font-family:var(--serif);font-size:clamp(30px,4.5vw,56px);font-weight:300;line-height:1}
-.track .item .logo{width:44px;flex:none}
+.track .item{display:flex;align-items:center;gap:32px;padding-right:32px;white-space:nowrap;font-family:var(--serif);font-size:clamp(28px,4.2vw,52px);line-height:1}
+.track .item .logo{width:42px;flex:none}
 .track .item em{font-style:italic;color:var(--gold)}
-.marquee.alt .track .item em{color:var(--bg);font-weight:500}
-.track .item .dot{width:10px;height:10px;border-radius:50%;background:currentColor;opacity:.5}
+.marquee.gold .track .item em{color:var(--navy);font-weight:500}
+.track .item .dot{width:8px;height:8px;background:currentColor;opacity:.5;transform:rotate(45deg)}
 @keyframes mq{to{transform:translateX(-50%)}}
 
+/* ---------- WHAT WE BUILD ---------- */
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.tile{position:relative;min-height:300px;padding:30px 26px;background:var(--deep);border:1px solid var(--line);overflow:hidden;display:flex;flex-direction:column;transition:transform .6s var(--ease)}
+.tile.reveal.in:hover{transform:translateY(-8px)}
+.tile.g{background:var(--gold);color:var(--navy);border-color:var(--gold)}
+.tile .n{font-size:11px;letter-spacing:.2em;color:var(--gold)}
+.tile.g .n{color:var(--navy)}
+.tile h3{font-family:var(--sans);font-weight:600;font-size:20px;margin:14px 0 8px;line-height:1.25}
+.tile p{font-size:13px;color:var(--text-dim)}
+.tile.g p{color:rgba(14,31,58,.75)}
+.tile .lines{position:absolute;left:26px;right:26px;bottom:0;height:46%;display:flex;align-items:flex-end;justify-content:space-between;opacity:.55}
+.tile .lines i{width:1.5px;background:var(--gold);transform:scaleY(0);transform-origin:bottom;transition:transform 1.3s var(--ease)}
+.tile.g .lines i{background:var(--navy)}
+.tile.in .lines i{transform:scaleY(1)}
+@media(max-width:960px){.tiles{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.tiles{grid-template-columns:1fr}.tile{min-height:240px}}
+
 /* ---------- PROJECTS ---------- */
-.slider-wrap{position:relative}
 .slider{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 16px 24px;margin:0 -16px;scrollbar-width:none;cursor:grab}
 .slider::-webkit-scrollbar{display:none}
 .slider.drag{cursor:grabbing;scroll-snap-type:none}
-.pcard{flex:0 0 clamp(280px,36vw,440px);scroll-snap-align:start}
+.pcard{flex:0 0 clamp(270px,36vw,440px);scroll-snap-align:start}
 .pcard .ph{aspect-ratio:16/11;transition:transform .7s var(--ease)}
 .pcard:hover .ph{transform:scale(.97)}
-.pcard h3{font-family:var(--serif);font-weight:400;font-size:26px;margin-top:18px}
-.pcard .meta{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--sand-dim);display:flex;justify-content:space-between;margin-top:4px}
-.swipe-hint{display:flex;align-items:center;gap:12px;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--sand-dim)}
+.pcard h3{font-family:var(--serif);font-weight:400;font-size:24px;margin-top:18px}
+.pcard .meta{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--text-dim);display:flex;justify-content:space-between;margin-top:4px}
+.swipe-hint{display:flex;align-items:center;gap:12px;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--text-dim)}
 .swipe-hint svg{width:30px;height:30px;stroke:var(--gold);fill:none;stroke-width:1.3;animation:swipe 2.2s ease-in-out infinite}
 @keyframes swipe{0%,100%{transform:translateX(0) rotate(0)}50%{transform:translateX(14px) rotate(-8deg)}}
 .sl-btns{display:flex;gap:10px}
-.sl-btns button{width:50px;height:50px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--sand);cursor:pointer;font-size:18px;transition:.3s}
-.sl-btns button:hover{background:var(--sand);color:var(--bg)}
-.videos{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;margin-top:70px}
+.sl-btns button{width:50px;height:50px;border:1px solid var(--line);background:none;color:var(--ivory);cursor:pointer;font-size:18px;transition:.3s}
+.sl-btns button:hover{background:var(--gold);border-color:var(--gold);color:var(--navy)}
+.videos{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;margin-top:70px;padding-bottom:80px}
 .videos .ph{aspect-ratio:4/5}
-.videos .v:nth-child(even){transform:translateY(80px)}
-.videos .reveal.in:nth-child(even){transform:translateY(80px)}
-.videos{padding-bottom:80px}
+.videos .v:nth-child(even),.videos .reveal.in:nth-child(even){transform:translateY(80px)}
 .play{position:relative;width:74px;height:74px;border-radius:50%;border:1px solid var(--gold);display:grid;place-items:center;margin-bottom:6px}
 .play::after{content:"";position:absolute;inset:-1px;border-radius:50%;border:1px solid var(--gold);animation:ping 2s infinite}
-.play svg{width:22px!important;height:22px!important;fill:var(--gold)!important;stroke:none!important;margin-left:4px}
+.ph .tag .play svg{width:22px;height:22px;fill:var(--gold);stroke:none;margin-left:4px;opacity:1}
 @keyframes ping{to{transform:scale(1.6);opacity:0}}
-@media(max-width:640px){.videos{grid-template-columns:1fr}.videos .v:nth-child(even),.videos .reveal.in:nth-child(even){transform:none}.videos{padding-bottom:0}}
+@media(max-width:640px){.videos{grid-template-columns:1fr;padding-bottom:0}.videos .v:nth-child(even),.videos .reveal.in:nth-child(even){transform:none}}
 
 /* ---------- VALUES ---------- */
-.values{background:var(--bg-2)}
-.values-text{font-family:var(--serif);font-weight:300;font-size:clamp(26px,3.6vw,46px);line-height:1.25;max-width:1000px}
+.values-text{font-family:var(--serif);font-weight:400;font-size:clamp(24px,3.4vw,44px);line-height:1.3;max-width:1000px}
 .values-text .hl{color:var(--gold);font-style:italic}
-.vgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:18px;overflow:hidden;margin-top:70px}
-.vitem{background:var(--bg-2);padding:40px 32px;transition:background .5s}
-.vitem:hover{background:var(--card)}
-.vitem .n{font-family:var(--serif);font-size:16px;color:var(--terra)}
-.vitem h3{font-family:var(--serif);font-weight:400;font-size:30px;margin:26px 0 12px}
-.vitem p{color:var(--sand-dim);font-size:14px}
+.vgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:70px}
+.vitem{background:var(--deep);padding:40px 32px;transition:background .5s}
+.vitem:hover{background:var(--navy)}
+.vitem .n{font-family:var(--serif);font-size:16px;color:var(--gold)}
+.vitem h3{font-family:var(--serif);font-weight:400;font-size:30px;margin:24px 0 10px}
+.vitem p{color:var(--text-dim);font-size:14px}
 @media(max-width:760px){.vgrid{grid-template-columns:1fr}}
 
 /* ---------- WORLD ---------- */
-.world .h2{font-size:clamp(44px,8vw,120px)}
-.world-box{margin-top:50px;aspect-ratio:16/10;border-radius:24px;position:relative;overflow:hidden;border:1px solid var(--line);
-  background:radial-gradient(ellipse at 62% 42%,rgba(196,105,61,.22),transparent 55%),var(--card)}
+.world .h2{font-size:clamp(42px,7.6vw,110px)}
+.world-box{margin-top:50px;aspect-ratio:16/9;position:relative;overflow:hidden;border:1px solid var(--line);background:radial-gradient(ellipse at 64% 40%,rgba(198,163,106,.18),transparent 55%),var(--deep)}
 .world-box canvas{position:absolute;inset:0;width:100%;height:100%}
-.world-box .ph{position:absolute;inset:auto 22px 22px auto;width:min(300px,45%);aspect-ratio:16/10;background:rgba(13,12,10,.7);backdrop-filter:blur(6px)}
-.world-label{position:absolute;left:24px;top:22px;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--sand-dim)}
-.world-label b{display:block;font-family:var(--serif);font-size:28px;font-weight:400;letter-spacing:0;text-transform:none;color:var(--sand);margin-top:6px}
+.world-box .ph{position:absolute;inset:auto 22px 22px auto;width:min(300px,45%);aspect-ratio:16/10;background:rgba(10,22,40,.75);backdrop-filter:blur(6px)}
+.world-label{position:absolute;left:24px;top:22px;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--text-dim)}
+.world-label b{display:block;font-family:var(--serif);font-size:26px;font-weight:400;letter-spacing:0;text-transform:none;color:var(--ivory);margin-top:6px}
 @media(max-width:640px){.world-box{aspect-ratio:4/5}.world-box .ph{width:calc(100% - 44px)}}
 
 /* ---------- STRUCTURE ---------- */
-.tree{position:relative;margin-top:20px}
-.tree-root{width:max-content;margin:0 auto;padding:26px 46px;border:1px solid var(--gold);border-radius:20px;text-align:center;background:var(--card);position:relative;z-index:1}
-.tree-root .logo{width:80px;margin:0 auto}
-.tree-root small{display:block;margin-top:10px;font-size:10px;letter-spacing:.35em;color:var(--sand-dim);text-transform:uppercase}
-.tree-lines{height:70px;position:relative;margin:0 auto;width:calc(66.66% + 0px)}
-.tree-lines span{position:absolute;background:var(--gold);opacity:.6}
+.tree-root{width:max-content;margin:0 auto;padding:26px 46px 22px;background:var(--navy);text-align:center;position:relative;z-index:1;box-shadow:0 20px 50px rgba(14,31,58,.25)}
+.tree-root .logo{width:76px;margin:0 auto}
+.tree-root small{display:block;margin-top:10px;font-size:10px;letter-spacing:.35em;color:var(--gold);text-transform:uppercase}
+.tree-lines{height:70px;position:relative;margin:0 auto;width:66.66%}
+.tree-lines span{position:absolute;background:#9c7a43}
 .tree-lines .v{left:50%;top:0;width:1px;height:35px;transform-origin:top;transform:scaleY(0);transition:transform .6s var(--ease)}
 .tree-lines .h{top:35px;left:0;right:0;height:1px;transform:scaleX(0);transition:transform .8s .5s var(--ease)}
 .tree-lines .d{top:35px;width:1px;height:35px;transform-origin:top;transform:scaleY(0);transition:transform .6s 1.2s var(--ease)}
 .tree-lines .d1{left:0}.tree-lines .d2{left:50%}.tree-lines .d3{right:0}
 .tree.in .tree-lines span{transform:none}
 .branches{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-.branch{border:1px solid var(--line);border-radius:20px;padding:34px 30px;background:var(--bg-2);position:relative;overflow:hidden;transition:border-color .4s,transform .6s var(--ease)}
-.branch:hover{border-color:var(--gold);transform:translateY(-6px)}
-.branch::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--terra),var(--gold));transform:scaleX(0);transform-origin:left;transition:transform .7s var(--ease)}
+.branch{border:1px solid rgba(14,31,58,.14);padding:34px 30px;background:#fff;position:relative;overflow:hidden;transition:box-shadow .5s,transform .6s var(--ease)}
+.branch.in:hover{transform:translateY(-6px);box-shadow:0 24px 50px rgba(14,31,58,.12)}
+.branch::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .7s var(--ease)}
 .branch:hover::before{transform:scaleX(1)}
-.branch .ico{width:52px;height:52px;border-radius:14px;border:1px solid var(--line);display:grid;place-items:center;margin-bottom:24px}
+.branch .ico{width:52px;height:52px;background:var(--navy);display:grid;place-items:center;margin-bottom:24px}
 .branch .ico svg{width:26px;height:26px;stroke:var(--gold);fill:none;stroke-width:1.3}
-.branch h3{font-family:var(--serif);font-weight:400;font-size:32px;line-height:1}
-.branch .en{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--terra);margin:8px 0 16px}
-.branch p{font-size:14px;color:var(--sand-dim)}
-.branch ul{list-style:none;margin-top:18px;font-size:13px;color:var(--sand-dim)}
-.branch li{padding:8px 0;border-top:1px solid var(--line)}
+.branch h3{font-family:var(--serif);font-weight:400;font-size:30px;line-height:1.1}
+.branch .en{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:#9c7a43;margin:8px 0 16px}
+.branch p{font-size:14px;color:rgba(14,31,58,.72)}
+.branch ul{list-style:none;margin-top:18px;font-size:13px;color:rgba(14,31,58,.78)}
+.branch li{padding:9px 0;border-top:1px solid rgba(14,31,58,.1)}
 @media(max-width:860px){.branches{grid-template-columns:1fr}.tree-lines{display:none}.tree-root{margin-bottom:22px}}
 
 /* ---------- STATS ---------- */
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:80px}
-.stat{border:1px solid var(--line);border-radius:22px;padding:34px 26px;position:relative;overflow:hidden}
-.stat::after{content:"";position:absolute;width:160px;height:160px;border-radius:50%;background:radial-gradient(var(--terra),transparent 70%);opacity:.18;right:-60px;top:-60px}
-.stat .val{font-family:var(--serif);font-weight:300;font-size:clamp(44px,5vw,70px);line-height:1;color:var(--sand);white-space:nowrap}
-.stat .val sup{font-size:.4em;color:var(--gold)}
-.stat .lbl{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--sand-dim);margin-top:14px}
-@media(max-width:900px){.stats{grid-template-columns:repeat(2,1fr)}}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:80px}
+.stat{background:var(--navy);color:var(--ivory);padding:34px 26px;position:relative;overflow:hidden}
+.stat:nth-child(1){background:var(--gold);color:var(--navy)}
+.stat .val{font-family:var(--serif);font-weight:400;font-size:clamp(40px,4.6vw,64px);line-height:1;white-space:nowrap;position:relative}
+.stat .val sup{font-size:.42em;color:var(--gold)}
+.stat:nth-child(1) .val sup{color:var(--navy)}
+.stat .lbl{font-size:11px;letter-spacing:.2em;text-transform:uppercase;opacity:.72;margin-top:14px;font-weight:500;position:relative}
+.stat .bars{position:absolute;right:18px;bottom:0;display:flex;align-items:flex-end;gap:5px;height:60%;opacity:.22}
+.stat .bars i{width:1.5px;background:currentColor;transform:scaleY(0);transform-origin:bottom;transition:transform 1.4s .4s var(--ease)}
+.stat.in .bars i{transform:scaleY(1)}
+@media(max-width:960px){.stats{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:480px){.stats{grid-template-columns:1fr}}
 
 /* ---------- CONTACT / FOOTER ---------- */
-.contact{text-align:center;overflow:hidden}
-.contact .big{font-family:var(--serif);font-weight:300;font-size:clamp(46px,9vw,140px);line-height:.95}
+.contact{text-align:center;overflow:hidden;background:var(--deep)}
+.contact .big{font-family:var(--serif);font-weight:400;font-size:clamp(44px,8.6vw,130px);line-height:1}
 .contact .big em{font-style:italic;color:var(--gold)}
+.contact .kz{font-family:var(--serif);letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin-top:18px;font-size:clamp(12px,1.4vw,16px)}
 .socials{display:flex;justify-content:center;flex-wrap:wrap;gap:14px;margin-top:50px}
-.soc{display:flex;align-items:center;gap:12px;padding:16px 26px;border:1px solid var(--line);border-radius:60px;font-size:13px;letter-spacing:.15em;text-transform:uppercase;transition:.4s var(--ease)}
+.soc{display:flex;align-items:center;gap:12px;padding:16px 26px;border:1px solid var(--line);font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:500;transition:.4s var(--ease)}
 .soc svg{width:20px;height:20px;fill:currentColor}
-.soc:hover{transform:translateY(-4px);border-color:var(--gold);color:var(--gold)}
-.soc.wa{background:#25D366;border-color:#25D366;color:#0b2a17;font-weight:600}
-.soc.wa:hover{background:#2fe877;color:#0b2a17;box-shadow:0 14px 40px rgba(37,211,102,.35)}
-footer{border-top:1px solid var(--line);padding:50px 0 34px}
-.foot{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:40px;font-size:14px;color:var(--sand-dim)}
-.foot h4{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--sand);font-weight:500;margin-bottom:16px}
-.foot .logo{width:90px;margin-bottom:18px}
+.soc.in:hover{transform:translateY(-4px);border-color:var(--gold);color:var(--gold)}
+.soc.wa{background:#25D366;border-color:#25D366;color:#0b2a17}
+.soc.wa.in:hover{color:#0b2a17;border-color:#25D366;box-shadow:0 14px 40px rgba(37,211,102,.35)}
+footer{background:var(--deep);border-top:1px solid var(--line);padding:50px 0 34px}
+.foot{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:40px;font-size:14px;color:var(--text-dim)}
+.foot h4{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);font-weight:500;margin-bottom:16px}
+.foot .logo{width:84px;margin-bottom:18px}
 .foot a:hover{color:var(--gold)}
 .foot li{list-style:none;margin-bottom:8px}
-.copy{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-top:50px;font-size:11px;letter-spacing:.2em;color:var(--sand-dim);text-transform:uppercase}
+.copy{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-top:50px;font-size:11px;letter-spacing:.2em;color:var(--text-dim);text-transform:uppercase}
 @media(max-width:760px){.foot{grid-template-columns:1fr}}
 
-/* floating whatsapp */
 .fab{position:fixed;right:20px;bottom:20px;z-index:60;width:58px;height:58px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.4);transform:scale(0);transition:transform .5s var(--ease)}
 .fab.show{transform:scale(1)}
 .fab svg{width:28px;height:28px;fill:#fff}
 .fab::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #25D366;animation:ping 2.2s infinite}
-
-/* progress */
-.progress{position:fixed;top:0;left:0;height:2px;background:linear-gradient(90deg,var(--terra),var(--gold));z-index:70;width:0}
+.progress{position:fixed;top:0;left:0;height:2px;background:var(--gold);z-index:70;width:0}
 
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
 </head>
 <body>
 
-<!-- Shared SVG gradient for logo shine -->
+<!-- Иконка WhatsApp (используется несколько раз) -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
-    <linearGradient id="shine" x1="0" y1="0" x2="100" y2="30" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#e8dcc6"/>
-      <stop offset=".40" stop-color="#e8dcc6"/>
-      <stop offset=".50" stop-color="#fffaf0"/>
-      <stop offset=".52" stop-color="#f3c98c"/>
-      <stop offset=".60" stop-color="#e8dcc6"/>
-      <stop offset="1" stop-color="#e8dcc6"/>
-      <animateTransform attributeName="gradientTransform" type="translate" values="-110 0;110 0;110 0" keyTimes="0;.55;1" dur="3.2s" repeatCount="indefinite"/>
+    <linearGradient id="shine" x1="-30" y1="0" x2="250" y2="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#C6A36A"/>
+      <stop offset=".40" stop-color="#C6A36A"/>
+      <stop offset=".49" stop-color="#F7E7C4"/>
+      <stop offset=".51" stop-color="#FFFFFF"/>
+      <stop offset=".60" stop-color="#C6A36A"/>
+      <stop offset="1" stop-color="#C6A36A"/>
+      <animateTransform attributeName="gradientTransform" type="translate" values="-320 0;320 0;320 0" keyTimes="0;.55;1" dur="3.4s" repeatCount="indefinite"/>
     </linearGradient>
+    <symbol id="wa" viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5 2.5 1 3 .8 3.6.7.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.4zM12 2a10 10 0 00-8.6 15l-1.4 5 5.2-1.4A10 10 0 1012 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3.1.8.8-3-.2-.3A8.2 8.2 0 1112 20.2z"/></symbol>
+    <symbol id="img" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="1"/><circle cx="9" cy="10" r="2"/><path d="M21 17l-5-5-9 8"/></symbol>
   </defs>
 </svg>
 
 <div class="progress" id="progress"></div>
 
-<div class="loader" id="loader">
-  <div data-logo></div>
-  <div class="loader-line"></div>
-</div>
+<div class="loader" id="loader"><div data-logo></div><div class="loader-line"></div></div>
 
 <!-- NAV -->
 <header class="nav" id="nav">
   <div class="container">
     <a href="#top" aria-label="TERRA" data-logo></a>
     <ul>
-      <li><a href="#about">Біз туралы</a></li>
-      <li><a href="#projects">Жобалар</a></li>
-      <li><a href="#structure">Бағыттар</a></li>
-      <li><a href="#contact">Байланыс</a></li>
+      <li><a href="#about">О компании</a></li>
+      <li><a href="#projects">Проекты</a></li>
+      <li><a href="#structure">Направления</a></li>
+      <li><a href="#contact">Контакты</a></li>
     </ul>
-    <a class="cta" href="#contact">Хабарласу</a>
+    <a class="cta" href="#contact">Связаться</a>
   </div>
 </header>
 
 <!-- HERO -->
 <section class="hero" id="top">
   <div class="hero-bg"></div>
-  <div class="hero-grid"></div>
+  <div class="growth" id="growth"></div>
   <div class="hero-inner container">
     <div data-logo></div>
     <div class="eyebrow hero-in d1">Terra Construction Kazakhstan</div>
-    <h1 class="hero-in d2">Жерден басталып,<br><em>болашаққа</em> салынады</h1>
-    <div class="services hero-in d3"><span>Құрылыс</span><span>Жобалау</span><span>Консалтинг</span></div>
+    <h1 class="hero-in d2">Строим то,<br>что <em>стоит годами</em></h1>
+    <div class="slogan hero-in d3">Болашақ бізбен бірге <span>· Будущее с нами</span></div>
+    <div class="services hero-in d4"><span>Строительство</span><span>Проектирование</span><span>Консалтинг</span></div>
   </div>
-  <div class="est hero-in d4">
+  <div class="est hero-in d5">
     <span>EST. 2019</span>
     <a href="#about" class="scroll-ind"><span>SCROLL</span><i></i></a>
-    <span>ALMATY · KZ</span>
+    <span>KAZAKHSTAN</span>
   </div>
 </section>
 
-<!-- ABOUT (sketch: photo + text) -->
-<section class="about pad" id="about">
+<!-- О КОМПАНИИ (эскиз: фото + текст) -->
+<section class="about light pad" id="about">
   <div class="container about-grid">
     <div class="frame reveal left">
       <div class="ph">
-        <!-- <img src="images/about.jpg" alt="TERRA"> -->
-        <div class="tag"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 17l-5-5-9 8"/></svg>Фото орны<small>Компания / команда / нысан фотосы</small></div>
+        <!-- Вставьте фото: <img src="images/about.jpg" alt="TERRA"> -->
+        <div class="tag"><svg><use href="#img"/></svg>Место для фото<small>Команда / объект · тёплый свет, геометрия</small></div>
       </div>
       <div class="badge">
-        <svg viewBox="0 0 120 120"><defs><path id="c" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"/></defs><text font-size="9.5" letter-spacing="3.2" fill="#0d0c0a" font-family="Montserrat" font-weight="600"><textPath href="#c">ESTABLISHED · TERRA · KAZAKHSTAN ·</textPath></text></svg>
+        <svg viewBox="0 0 124 124"><defs><path id="c" d="M62,62 m-47,0 a47,47 0 1,1 94,0 a47,47 0 1,1 -94,0"/></defs><text font-size="9.4" letter-spacing="3.4" fill="#C6A36A" font-family="Montserrat" font-weight="500"><textPath href="#c">ESTABLISHED · TERRA · KAZAKHSTAN ·</textPath></text></svg>
         <b>2019</b>
       </div>
     </div>
     <div>
-      <div class="num reveal">01 — Біз туралы</div>
-      <h2 class="h2 split" data-split>Сенімді іргетас — <em>әр жобаның</em> негізі</h2>
-      <p class="reveal" data-d="1"><b style="color:var(--sand);font-weight:500">TERRA Construction Kazakhstan</b> — 2019 жылдан бері құрылыс, жобалау және консалтинг салаларында жұмыс істейтін қазақстандық компания.</p>
-      <p class="reveal" data-d="2">Біз идеядан бастап нысанды пайдалануға бергенге дейінгі толық циклды бір командамен жүргіземіз: сапа, мерзім және ашықтық — басты қағидаларымыз.</p>
-      <p class="reveal" data-d="3"><span class="fill">[ Компания миссиясы / негізін қалаушы туралы қосымша мәтін ]</span></p>
-      <div class="pillrow reveal" data-d="4"><span class="pill">Құрылыс</span><span class="pill">Жобалау</span><span class="pill">Консалтинг</span></div>
+      <div class="num reveal">01 — О компании</div>
+      <h2 class="h2 split" data-split>Строительная компания <em>полного цикла</em></h2>
+      <p class="reveal" data-d="1"><b style="font-weight:600">TERRA Construction Kazakhstan</b> с 2019 года проектирует и возводит коммерческие здания, жилые комплексы, склады и заводы, а также выполняет ремонт под ключ — от черновой отделки до передачи ключей.</p>
+      <p class="reveal" data-d="2">Наш знак — силуэт города из вертикальных линий. Линии растут вверх, как здания, которые мы строим: точно, ровно, на века.</p>
+      <p class="reveal" data-d="3"><span class="fill">[ Дополнительный текст: миссия, основатель, лицензии ]</span></p>
+      <div class="pillrow reveal" data-d="4"><span class="pill">Строительство</span><span class="pill">Проектирование</span><span class="pill">Консалтинг</span></div>
     </div>
   </div>
 </section>
 
-<!-- MARQUEE -->
+<!-- Бегущая строка -->
 <div class="marquee" data-marquee>
-  <div class="track"><div class="item"><span data-logo></span><span>TERRA</span><em>Құрылыс</em><span class="dot"></span><span data-logo></span><span>TERRA</span><em>Жобалау</em><span class="dot"></span><span data-logo></span><span>TERRA</span><em>Консалтинг</em><span class="dot"></span></div></div>
+  <div class="track"><div class="item"><span data-logo></span><span>TERRA</span><em>Строительство</em><span class="dot"></span><span data-logo></span><span>TERRA</span><em>Проектирование</em><span class="dot"></span><span data-logo></span><span>TERRA</span><em>Консалтинг</em><span class="dot"></span></div></div>
 </div>
 
-<!-- PROJECTS (sketch: НАШ ПРОЕКТ) -->
-<section class="pad" id="projects">
+<!-- ЧТО МЫ СТРОИМ (из брендбука) -->
+<section class="pad">
   <div class="container">
     <div class="head">
       <div>
-        <div class="num reveal">02 — Портфолио</div>
-        <h2 class="split" data-split>Біздің <em>жобалар</em></h2>
+        <div class="num reveal">02 — Что мы строим</div>
+        <h2 class="h2 split" data-split>Объекты, которые <em>служат десятилетиями</em></h2>
+      </div>
+    </div>
+    <div class="tiles">
+      <div class="tile reveal" data-d="1"><div class="n">01</div><h3>Коммерческие здания</h3><p>Бизнес-центры, ТРЦ, офисы</p><div class="lines" data-lines></div></div>
+      <div class="tile reveal" data-d="2"><div class="n">02</div><h3>Жилые комплексы</h3><p>ЖК комфорт- и бизнес-класса</p><div class="lines" data-lines></div></div>
+      <div class="tile reveal" data-d="3"><div class="n">03</div><h3>Склады и заводы</h3><p>Промышленные и логистические объекты</p><div class="lines" data-lines></div></div>
+      <div class="tile g reveal" data-d="4"><div class="n">04</div><h3>Ремонт под ключ</h3><p>Квартиры, дома, офисы, коммерция</p><div class="lines" data-lines></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- НАШИ ПРОЕКТЫ (эскиз: фото + 4 видео) -->
+<section class="pad deep" id="projects">
+  <div class="container">
+    <div class="head">
+      <div>
+        <div class="num reveal">03 — Портфолио</div>
+        <h2 class="h2 split" data-split>Наши <em>проекты</em></h2>
       </div>
       <div class="reveal" data-d="2" style="display:flex;align-items:center;gap:24px">
-        <div class="swipe-hint"><svg viewBox="0 0 24 24"><path d="M9 11V5a1.5 1.5 0 013 0v5m0-1a1.5 1.5 0 013 0v2m0-1a1.5 1.5 0 013 0v4a6 6 0 01-6 6h-1a6 6 0 01-5-2.7L4 14a1.5 1.5 0 012.5-1.6L9 15"/><path d="M17 3l3 2-3 2"/></svg>Сырғытыңыз</div>
-        <div class="sl-btns"><button data-sl="-1" aria-label="Артқа">←</button><button data-sl="1" aria-label="Алға">→</button></div>
+        <div class="swipe-hint"><svg viewBox="0 0 24 24"><path d="M9 11V5a1.5 1.5 0 013 0v5m0-1a1.5 1.5 0 013 0v2m0-1a1.5 1.5 0 013 0v4a6 6 0 01-6 6h-1a6 6 0 01-5-2.7L4 14a1.5 1.5 0 012.5-1.6L9 15"/><path d="M17 3l3 2-3 2"/></svg>Листайте</div>
+        <div class="sl-btns"><button data-sl="-1" aria-label="Назад">←</button><button data-sl="1" aria-label="Вперёд">→</button></div>
       </div>
     </div>
-    <div class="slider-wrap">
-      <div class="slider" id="slider">
-        <!-- Жоба карточкасы: фото + атауы + жылы. Фотоны <img> арқылы қосыңыз -->
-        <article class="pcard reveal" data-d="1"><div class="ph"><div class="tag"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 17l-5-5-9 8"/></svg>Жоба фотосы</div></div><h3>[ Жоба атауы ]</h3><div class="meta"><span>[ Қала ]</span><span>[ Жыл ]</span></div></article>
-        <article class="pcard reveal" data-d="2"><div class="ph"><div class="tag"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 17l-5-5-9 8"/></svg>Жоба фотосы</div></div><h3>[ Жоба атауы ]</h3><div class="meta"><span>[ Қала ]</span><span>[ Жыл ]</span></div></article>
-        <article class="pcard reveal" data-d="3"><div class="ph"><div class="tag"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 17l-5-5-9 8"/></svg>Жоба фотосы</div></div><h3>[ Жоба атауы ]</h3><div class="meta"><span>[ Қала ]</span><span>[ Жыл ]</span></div></article>
-        <article class="pcard reveal" data-d="4"><div class="ph"><div class="tag"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 17l-5-5-9 8"/></svg>Жоба фотосы</div></div><h3>[ Жоба атауы ]</h3><div class="meta"><span>[ Қала ]</span><span>[ Жыл ]</span></div></article>
-        <article class="pcard reveal" data-d="4"><div class="ph"><div class="tag"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 17l-5-5-9 8"/></svg>Жоба фотосы</div></div><h3>[ Жоба атауы ]</h3><div class="meta"><span>[ Қала ]</span><span>[ Жыл ]</span></div></article>
-      </div>
+    <div class="slider" id="slider">
+      <!-- Карточка проекта: замените блок .tag на <img src="images/p1.jpg" alt=""> -->
+      <article class="pcard reveal" data-d="1"><div class="ph"><div class="tag"><svg><use href="#img"/></svg>Фото проекта</div></div><h3>[ Название проекта ]</h3><div class="meta"><span>[ Город ]</span><span>[ Год · м² ]</span></div></article>
+      <article class="pcard reveal" data-d="2"><div class="ph"><div class="tag"><svg><use href="#img"/></svg>Фото проекта</div></div><h3>[ Название проекта ]</h3><div class="meta"><span>[ Город ]</span><span>[ Год · м² ]</span></div></article>
+      <article class="pcard reveal" data-d="3"><div class="ph"><div class="tag"><svg><use href="#img"/></svg>Фото проекта</div></div><h3>[ Название проекта ]</h3><div class="meta"><span>[ Город ]</span><span>[ Год · м² ]</span></div></article>
+      <article class="pcard reveal" data-d="4"><div class="ph"><div class="tag"><svg><use href="#img"/></svg>Фото проекта</div></div><h3>[ Название проекта ]</h3><div class="meta"><span>[ Город ]</span><span>[ Год · м² ]</span></div></article>
+      <article class="pcard reveal" data-d="4"><div class="ph"><div class="tag"><svg><use href="#img"/></svg>Фото проекта</div></div><h3>[ Название проекта ]</h3><div class="meta"><span>[ Город ]</span><span>[ Год · м² ]</span></div></article>
     </div>
 
-    <!-- 4 видео (sketch: 2x2) -->
     <div class="videos">
-      <!-- Видео қосу: <video src="videos/1.mp4" autoplay muted loop playsinline></video> -->
-      <div class="v reveal zoom"><div class="ph"><div class="tag"><span class="play"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span>Видео 01<small>Нысан / процесс видеосы</small></div></div></div>
-      <div class="v reveal zoom" data-d="1"><div class="ph"><div class="tag"><span class="play"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span>Видео 02<small>Нысан / процесс видеосы</small></div></div></div>
-      <div class="v reveal zoom"><div class="ph"><div class="tag"><span class="play"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span>Видео 03<small>Нысан / процесс видеосы</small></div></div></div>
-      <div class="v reveal zoom" data-d="1"><div class="ph"><div class="tag"><span class="play"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span>Видео 04<small>Нысан / процесс видеосы</small></div></div></div>
+      <!-- Видео: <video src="videos/1.mp4" autoplay muted loop playsinline></video> -->
+      <div class="v reveal zoom"><div class="ph"><div class="tag"><span class="play"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span>Видео 01<small>Объект / процесс строительства</small></div></div></div>
+      <div class="v reveal zoom" data-d="1"><div class="ph"><div class="tag"><span class="play"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span>Видео 02<small>Объект / процесс строительства</small></div></div></div>
+      <div class="v reveal zoom"><div class="ph"><div class="tag"><span class="play"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span>Видео 03<small>Объект / процесс строительства</small></div></div></div>
+      <div class="v reveal zoom" data-d="1"><div class="ph"><div class="tag"><span class="play"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span>Видео 04<small>Объект / процесс строительства</small></div></div></div>
     </div>
   </div>
 </section>
 
-<!-- MARQUEE ALT -->
-<div class="marquee alt rev" data-marquee>
-  <div class="track"><div class="item"><span data-logo></span><em>TERRA</em><span>Est. 2019</span><span class="dot"></span><em>107 000 м²</em><span>салынды</span><span class="dot"></span><em>42</em><span>маман</span><span class="dot"></span></div></div>
+<!-- Золотая бегущая строка со слоганом -->
+<div class="marquee gold rev" data-marquee>
+  <div class="track"><div class="item"><span data-logo></span><em>TERRA</em><span>Будущее с нами</span><span class="dot"></span><em>Болашақ бізбен бірге</em><span class="dot"></span><span>The future is with us</span><span class="dot"></span></div></div>
 </div>
 
-<!-- VALUES (sketch: В нашей компании) -->
-<section class="values pad">
+<!-- В НАШЕЙ КОМПАНИИ -->
+<section class="pad deep">
   <div class="container">
-    <div class="num reveal">03 — Біздің компанияда</div>
-    <p class="values-text split" data-split>Біз үшін құрылыс — бұл жай ғимарат емес. Бұл <span class="hl">адамдарға</span> арналған кеңістік, <span class="hl">сенімге</span> негізделген серіктестік және ұзақ жылдарға қызмет ететін <span class="hl">сапа</span>.</p>
+    <div class="num reveal">04 — В нашей компании</div>
+    <p class="values-text split" data-split>Для нас стройка — это не просто здание. Это <span class="hl">сроки и смета,</span> которые не меняются, <span class="hl">качество</span> в каждой линии и шве и <span class="hl">ответственность</span> перед каждым заказчиком.</p>
     <div class="vgrid">
-      <div class="vitem reveal" data-d="1"><div class="n">/01</div><h3>Сапа</h3><p>Әр кезеңде халықаралық стандарттар мен қатаң техникалық бақылау.</p></div>
-      <div class="vitem reveal" data-d="2"><div class="n">/02</div><h3>Мерзім</h3><p>Нақты жоспарлау және келісілген уақытта тапсыру.</p></div>
-      <div class="vitem reveal" data-d="3"><div class="n">/03</div><h3>Ашықтық</h3><p>Тапсырыс берушімен әр қадамда ашық есеп және байланыс.</p></div>
+      <div class="vitem reveal" data-d="1"><div class="n">/01</div><h3>Надёжность</h3><p>Сроки и смета, которые не меняются.</p></div>
+      <div class="vitem reveal" data-d="2"><div class="n">/02</div><h3>Точность</h3><p>Качество в каждой линии и шве.</p></div>
+      <div class="vitem reveal" data-d="3"><div class="n">/03</div><h3>Премиальность</h3><p>Материалы, решения и сервис высокого уровня.</p></div>
     </div>
   </div>
 </section>
 
-<!-- WORLD (sketch: From Central Asia to the World) -->
+<!-- FROM CENTRAL ASIA TO THE WORLD -->
 <section class="world pad">
   <div class="container">
-    <div class="num reveal">04 — Бағыт</div>
+    <div class="num reveal">05 — География</div>
     <h2 class="h2 split" data-split>From Central Asia <em>to the World</em></h2>
     <div class="world-box reveal zoom">
       <canvas id="world"></canvas>
-      <div class="world-label">Штаб-пәтер<b>Алматы, Қазақстан</b></div>
-      <div class="ph"><div class="tag"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 17l-5-5-9 8"/></svg>Фото / видео орны<small>Ірі жоба немесе кеңсе</small></div></div>
+      <div class="world-label">Штаб-квартира<b>[ Город ], Казахстан</b></div>
+      <div class="ph"><div class="tag"><svg><use href="#img"/></svg>Фото / видео<small>Ключевой объект или офис</small></div></div>
     </div>
   </div>
 </section>
 
-<!-- MARQUEE -->
+<!-- Бегущая строка -->
 <div class="marquee" data-marquee>
   <div class="track"><div class="item"><span data-logo></span><span>TERRA</span><em>Construction</em><span class="dot"></span><span data-logo></span><span>TERRA</span><em>Design</em><span class="dot"></span><span data-logo></span><span>TERRA</span><em>Consulting</em><span class="dot"></span></div></div>
 </div>
 
-<!-- STRUCTURE + STATS -->
-<section class="pad" id="structure">
+<!-- HOLDING STRUCTURE + ЦИФРЫ -->
+<section class="pad light" id="structure">
   <div class="container">
     <div class="head">
       <div>
-        <div class="num reveal">05 — Құрылым</div>
-        <h2 class="split" data-split>TERRA <em>Holding</em> Structure</h2>
+        <div class="num reveal">06 — Структура</div>
+        <h2 class="h2 split" data-split>TERRA <em>Holding</em> Structure</h2>
       </div>
-      <p class="lead reveal" data-d="2">Үш бағыт — бір команда. Жобаның кез келген кезеңінде сізге толық сүйемелдеу ұсынамыз.</p>
+      <p class="lead reveal" data-d="2">Три направления — одна команда. Сопровождаем проект на любом этапе: от идеи и чертежа до сдачи объекта.</p>
     </div>
 
     <div class="tree" id="tree">
@@ -448,46 +477,47 @@ footer{border-top:1px solid var(--line);padding:50px 0 34px}
       <div class="branches">
         <div class="branch reveal" data-d="1">
           <div class="ico"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V9l7-5 7 5v12M9 21v-6h6v6"/></svg></div>
-          <h3>Құрылыс</h3><div class="en">Construction</div>
-          <p>Тұрғын үй, коммерциялық және өндірістік нысандарды салу.</p>
-          <ul><li>Бас мердігерлік</li><li>Монолитті жұмыстар</li><li><span class="fill">[ Қосымша қызмет ]</span></li></ul>
+          <h3>Строительство</h3><div class="en">Construction</div>
+          <p>Коммерческие здания, жилые комплексы, склады и заводы. Ремонт под ключ.</p>
+          <ul><li>Генеральный подряд</li><li>Монолитные работы</li><li><span class="fill">[ Дополнительная услуга ]</span></li></ul>
         </div>
         <div class="branch reveal" data-d="2">
           <div class="ico"><svg viewBox="0 0 24 24"><path d="M3 21l6-6M14 4l6 6-9 9H5v-6z"/><path d="M12 6l6 6"/></svg></div>
-          <h3>Жобалау</h3><div class="en">Design</div>
-          <p>Сәулет және инженерлік жобалау, тұжырымдамадан жұмыс құжаттамасына дейін.</p>
-          <ul><li>Сәулеттік жоба</li><li>Инженерлік желілер</li><li><span class="fill">[ Қосымша қызмет ]</span></li></ul>
+          <h3>Проектирование</h3><div class="en">Design</div>
+          <p>Архитектурное и инженерное проектирование — от концепции до рабочей документации.</p>
+          <ul><li>Архитектурный проект</li><li>Инженерные сети</li><li><span class="fill">[ Дополнительная услуга ]</span></li></ul>
         </div>
         <div class="branch reveal" data-d="3">
           <div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
           <h3>Консалтинг</h3><div class="en">Consulting</div>
-          <p>Құрылыс жобаларын басқару, техникалық қадағалау және сараптама.</p>
-          <ul><li>Жобаны басқару</li><li>Техникалық аудит</li><li><span class="fill">[ Қосымша қызмет ]</span></li></ul>
+          <p>Управление строительными проектами, технический надзор и экспертиза.</p>
+          <ul><li>Управление проектом</li><li>Технический аудит</li><li><span class="fill">[ Дополнительная услуга ]</span></li></ul>
         </div>
       </div>
     </div>
 
     <div class="stats">
-      <div class="stat reveal" data-d="1"><div class="val"><span data-count="107000" data-sep>0</span> <sup>м²</sup></div><div class="lbl">Салынған аудан</div></div>
-      <div class="stat reveal" data-d="2"><div class="val"><span data-count="42">0</span></div><div class="lbl">Команда мүшесі</div></div>
-      <div class="stat reveal" data-d="3"><div class="val"><span data-count="30">0</span><sup>+</sup></div><div class="lbl">Жоба <span class="fill">[ нақтылау ]</span></div></div>
-      <div class="stat reveal" data-d="4"><div class="val"><span data-count="2019" data-from="1990">0</span></div><div class="lbl">Құрылған жыл</div></div>
+      <div class="stat reveal" data-d="1"><div class="bars" data-bars></div><div class="val"><span data-count="107000" data-sep>0</span> <sup>м²</sup></div><div class="lbl">Построено</div></div>
+      <div class="stat reveal" data-d="2"><div class="bars" data-bars></div><div class="val"><span data-count="42">0</span></div><div class="lbl">Сотрудника в команде</div></div>
+      <div class="stat reveal" data-d="3"><div class="bars" data-bars></div><div class="val"><span data-count="30">0</span><sup>+</sup></div><div class="lbl">Проектов <span style="text-transform:none">[уточнить]</span></div></div>
+      <div class="stat reveal" data-d="4"><div class="bars" data-bars></div><div class="val"><span data-count="2019" data-from="1990">0</span></div><div class="lbl">Год основания</div></div>
     </div>
   </div>
 </section>
 
-<!-- CONTACT -->
+<!-- КОНТАКТЫ -->
 <section class="contact pad" id="contact">
   <div class="container">
-    <div class="num reveal" style="justify-content:center">06 — Байланыс</div>
-    <h2 class="big split" data-split>Бірге <em>салайық</em></h2>
-    <p class="lead reveal" data-d="1" style="margin:26px auto 0">Жобаңыз туралы айтып беріңіз — біз сізге 24 сағат ішінде хабарласамыз.</p>
+    <div class="num reveal" style="justify-content:center">07 — Контакты</div>
+    <h2 class="big split" data-split>Будущее <em>с нами</em></h2>
+    <div class="kz reveal" data-d="1">Болашақ бізбен бірге</div>
+    <p class="lead reveal" data-d="2" style="margin:26px auto 0">Расскажите о вашем проекте — мы свяжемся с вами в течение рабочего дня.</p>
     <div class="socials">
-      <!-- !!! Нөмірді өзгертіңіз: wa.me/7XXXXXXXXXX -->
-      <a class="soc wa reveal" data-d="1" href="https://wa.me/77000000000" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5 2.5 1 3 .8 3.6.7.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.4zM12 2a10 10 0 00-8.6 15l-1.4 5 5.2-1.4A10 10 0 1012 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3.1.8.8-3-.2-.3A8.2 8.2 0 1112 20.2z"/></svg>WhatsApp</a>
+      <!-- !!! Замените номер: wa.me/7XXXXXXXXXX -->
+      <a class="soc wa reveal" data-d="1" href="https://wa.me/77000000000" target="_blank" rel="noopener"><svg><use href="#wa"/></svg>WhatsApp</a>
       <a class="soc reveal" data-d="2" href="https://instagram.com/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 7a5 5 0 100 10 5 5 0 000-10zm0 8.2a3.2 3.2 0 110-6.4 3.2 3.2 0 010 6.4zM17.3 5.5a1.2 1.2 0 100 2.4 1.2 1.2 0 000-2.4zM12 2c-2.7 0-3 0-4.1.1C4.3 2.2 2.2 4.3 2.1 7.9 2 9 2 9.3 2 12s0 3 .1 4.1c.1 3.6 2.2 5.7 5.8 5.8 1.1.1 1.4.1 4.1.1s3 0 4.1-.1c3.6-.1 5.7-2.2 5.8-5.8.1-1.1.1-1.4.1-4.1s0-3-.1-4.1c-.1-3.6-2.2-5.7-5.8-5.8C15 2 14.7 2 12 2zm0 1.8c2.7 0 3 0 4 .1 2.7.1 4 1.4 4.1 4.1.1 1 .1 1.3.1 4s0 3-.1 4c-.1 2.7-1.4 4-4.1 4.1-1 .1-1.3.1-4 .1s-3 0-4-.1c-2.7-.1-4-1.4-4.1-4.1-.1-1-.1-1.3-.1-4s0-3 .1-4C4 5.3 5.3 4 8 3.9c1-.1 1.3-.1 4-.1z"/></svg>Instagram</a>
       <a class="soc reveal" data-d="3" href="https://t.me/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M21.9 4.3l-3.1 14.8c-.2 1-.8 1.3-1.7.8l-4.7-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.3-4.8 8.8-7.9c.4-.3-.1-.5-.6-.2L6.8 13.1 2.2 11.7c-1-.3-1-1 .2-1.5L20.6 3.2c.8-.3 1.6.2 1.3 1.1z"/></svg>Telegram</a>
-      <a class="soc reveal" data-d="4" href="tel:+77000000000"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 013 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>Қоңырау</a>
+      <a class="soc reveal" data-d="4" href="tel:+77000000000"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 013 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>Позвонить</a>
     </div>
   </div>
 </section>
@@ -497,18 +527,18 @@ footer{border-top:1px solid var(--line);padding:50px 0 34px}
     <div class="foot">
       <div>
         <div data-logo></div>
-        <p>Terra Construction Kazakhstan<br>Құрылыс · Жобалау · Консалтинг<br>EST. 2019</p>
+        <p>ТОО «TERRA» · БИН <span class="fill">[____________]</span><br>Строительство · Проектирование · Консалтинг<br>EST. 2019</p>
       </div>
       <div>
-        <h4>Байланыс</h4>
+        <h4>Контакты</h4>
         <ul>
-          <li><a href="tel:+77000000000">[ +7 700 000 00 00 ]</a></li>
-          <li><a href="mailto:info@terra.kz">[ info@terra.kz ]</a></li>
-          <li>[ Алматы қ., мекенжай ]</li>
+          <li><a href="tel:+77000000000">[+7 7__ ___ __ __]</a></li>
+          <li><a href="mailto:info@terra.kz">[info@terra.kz]</a></li>
+          <li>[Город, улица, офис]</li>
         </ul>
       </div>
       <div>
-        <h4>Әлеуметтік желілер</h4>
+        <h4>Соцсети</h4>
         <ul>
           <li><a href="https://wa.me/77000000000" target="_blank" rel="noopener">WhatsApp</a></li>
           <li><a href="https://instagram.com/" target="_blank" rel="noopener">Instagram</a></li>
@@ -516,83 +546,98 @@ footer{border-top:1px solid var(--line);padding:50px 0 34px}
         </ul>
       </div>
     </div>
-    <div class="copy"><span>© <span id="yr">2026</span> TERRA Construction Kazakhstan</span><span>Built on solid ground</span></div>
+    <div class="copy"><span>© <span id="yr">2026</span> TERRA Construction Kazakhstan</span><span>Будущее с нами · The future is with us</span></div>
   </div>
 </footer>
 
-<a class="fab" id="fab" href="https://wa.me/77000000000" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5 2.5 1 3 .8 3.6.7.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.4zM12 2a10 10 0 00-8.6 15l-1.4 5 5.2-1.4A10 10 0 1012 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3.1.8.8-3-.2-.3A8.2 8.2 0 1112 20.2z"/></svg></a>
+<a class="fab" id="fab" href="https://wa.me/77000000000" target="_blank" rel="noopener" aria-label="WhatsApp"><svg><use href="#wa"/></svg></a>
 
 <script>
-/* ---------- LOGO (vertical reeds above TERRA, as in the sketch) ---------- */
+/* ---------- ЛОГОТИП: силуэт города из вертикальных линий (по брендбуку) ---------- */
 (function(){
-  const H=[46,58,72,64,80,90,76,84,68,74,60,50];
-  let bars='';
-  const w=3.2,gap=4.2,start=(100-(H.length*w+(H.length-1)*gap))/2;
-  H.forEach((h,i)=>{
-    const x=start+i*(w+gap), y=96-h;
-    bars+=`<rect class="bar" x="${x.toFixed(2)}" y="${y}" width="${w}" height="${h}" rx="1.4" style="animation-delay:${(i*0.06).toFixed(2)}s"/>`;
+  const base=325;
+  // [x, верх, низ] — линии сужаются кверху
+  const L=[
+    [8,205,base],[20,198,base],[32,192,base],                          // левая группа
+    [56,62,base],[68,52,base],[80,44,base],[92,40,base],[103,40,base], // центральная башня
+    [115,18,143],[127,12,137],[139,8,130],                             // шпиль
+    [151,138,base],[163,145,base],[175,150,base],[187,155,base],[199,160,base] // правая группа
+  ];
+  let s='';
+  L.forEach(([x,t,b],i)=>{
+    const w=2.1;
+    s+=`<polygon class="ln" points="${x-w},${b} ${x+w},${b} ${x+.35},${t} ${x-.35},${t}" style="animation-delay:${(i*.05).toFixed(2)}s"/>`;
   });
-  const svg=`<svg class="logo" viewBox="0 0 100 124" aria-label="TERRA">${bars}<text class="word" x="50" y="120" text-anchor="middle" font-size="19">TERRA</text></svg>`;
+  const svg=`<svg class="logo" viewBox="-34 0 274 400" aria-label="TERRA">${s}<text class="word" x="103" y="392" text-anchor="middle" font-size="62">TERRA</text></svg>`;
   document.querySelectorAll('[data-logo]').forEach(el=>el.innerHTML=svg);
 })();
 
-/* ---------- MARQUEE duplicate ---------- */
-document.querySelectorAll('[data-marquee] .track').forEach(t=>{
-  const item=t.innerHTML; t.innerHTML=item+item+item+item;
-});
+/* ---------- «Линии роста» ---------- */
+(function(){
+  const g=document.getElementById('growth');
+  const n=innerWidth<600?34:70;let h='';
+  for(let i=0;i<n;i++){
+    h+=`<i class="${Math.random()<.2?'w':''}" style="height:${(15+Math.random()*85).toFixed(1)}%;transition-delay:${(.2+Math.random()*1.2).toFixed(2)}s"></i>`;
+  }
+  g.innerHTML=h;
+  document.querySelectorAll('[data-lines]').forEach(el=>{
+    let s='';for(let i=0;i<20;i++)s+=`<i style="height:${(20+Math.random()*80).toFixed(1)}%;transition-delay:${(.3+i*.03).toFixed(2)}s"></i>`;el.innerHTML=s;
+  });
+  document.querySelectorAll('[data-bars]').forEach(el=>{
+    let s='';for(let i=0;i<9;i++)s+=`<i style="height:${(20+Math.random()*80).toFixed(1)}%"></i>`;el.innerHTML=s;
+  });
+})();
 
-/* ---------- SPLIT TEXT ---------- */
+/* ---------- Бегущая строка ---------- */
+document.querySelectorAll('[data-marquee] .track').forEach(t=>{const it=t.innerHTML;t.innerHTML=it+it+it+it;});
+
+/* ---------- Разбивка заголовков на слова ---------- */
 document.querySelectorAll('[data-split]').forEach(el=>{
-  const walk=(node)=>{
+  const walk=node=>{
     [...node.childNodes].forEach(n=>{
       if(n.nodeType===3){
-        const frag=document.createDocumentFragment();
-        n.textContent.split(/(\s+)/).forEach(part=>{
-          if(!part) return;
-          if(/^\s+$/.test(part)){frag.appendChild(document.createTextNode(' '));return;}
+        const f=document.createDocumentFragment();
+        n.textContent.split(/(\s+)/).forEach(p=>{
+          if(!p)return;
+          if(/^\s+$/.test(p)){f.appendChild(document.createTextNode(' '));return;}
           const w=document.createElement('span');w.className='w';
-          const s=document.createElement('span');s.textContent=part;w.appendChild(s);frag.appendChild(w);
+          const s=document.createElement('span');s.textContent=p;w.appendChild(s);f.appendChild(w);
         });
-        n.replaceWith(frag);
-      } else if(n.nodeType===1 && n.tagName!=='BR'){ walk(n); }
+        n.replaceWith(f);
+      }else if(n.nodeType===1&&n.tagName!=='BR')walk(n);
     });
   };
   walk(el);
-  el.querySelectorAll('.w>span').forEach((s,i)=>s.style.transitionDelay=(i*0.05)+'s');
+  el.querySelectorAll('.w>span').forEach((s,i)=>s.style.transitionDelay=(i*.05)+'s');
 });
 
-/* ---------- LOADER ---------- */
-window.addEventListener('load',()=>{
-  setTimeout(()=>{
-    document.getElementById('loader').classList.add('done');
-    document.body.classList.add('ready');
-  },1700);
-});
+/* ---------- Загрузка ---------- */
+window.addEventListener('load',()=>setTimeout(()=>{
+  document.getElementById('loader').classList.add('done');
+  document.body.classList.add('ready');
+},1700));
 
-/* ---------- REVEAL ON SCROLL ---------- */
-const io=new IntersectionObserver(es=>{
-  es.forEach(e=>{
-    if(e.isIntersecting){
-      e.target.classList.add('in');
-      e.target.querySelectorAll('[data-count]').forEach(count);
-      io.unobserve(e.target);
-    }
-  });
-},{threshold:.18,rootMargin:'0px 0px -40px 0px'});
+/* ---------- Появление при скролле ---------- */
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting){
+    e.target.classList.add('in');
+    e.target.querySelectorAll('[data-count]').forEach(count);
+    io.unobserve(e.target);
+  }
+}),{threshold:.18,rootMargin:'0px 0px -40px 0px'});
 document.querySelectorAll('.reveal,.split,.tree').forEach(el=>io.observe(el));
 
-/* ---------- COUNTERS ---------- */
 function count(el){
-  const end=+el.dataset.count, from=+(el.dataset.from||0), dur=2200, t0=performance.now();
-  const fmt=v=>el.hasAttribute('data-sep')?v.toLocaleString('ru-RU').replace(/,/g,' '):v;
+  const end=+el.dataset.count,from=+(el.dataset.from||0),dur=2200,t0=performance.now();
+  const fmt=v=>el.hasAttribute('data-sep')?String(v).replace(/\B(?=(\d{3})+(?!\d))/g,' '):v;
   (function tick(t){
-    const p=Math.min((t-t0)/dur,1), e=1-Math.pow(1-p,4);
+    const p=Math.min((t-t0)/dur,1),e=1-Math.pow(1-p,4);
     el.textContent=fmt(Math.round(from+(end-from)*e));
-    if(p<1) requestAnimationFrame(tick);
+    if(p<1)requestAnimationFrame(tick);
   })(t0);
 }
 
-/* ---------- NAV / PROGRESS / FAB ---------- */
+/* ---------- Навигация / прогресс / WhatsApp ---------- */
 const nav=document.getElementById('nav'),bar=document.getElementById('progress'),fab=document.getElementById('fab');
 addEventListener('scroll',()=>{
   const y=scrollY,h=document.documentElement.scrollHeight-innerHeight;
@@ -601,43 +646,41 @@ addEventListener('scroll',()=>{
   bar.style.width=(y/h*100)+'%';
 },{passive:true});
 
-/* ---------- SLIDER (drag + buttons) ---------- */
+/* ---------- Слайдер ---------- */
 const sl=document.getElementById('slider');
 document.querySelectorAll('[data-sl]').forEach(b=>b.onclick=()=>sl.scrollBy({left:+b.dataset.sl*(sl.querySelector('.pcard').offsetWidth+22),behavior:'smooth'}));
 let down=false,sx=0,sl0=0;
 sl.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;down=true;sx=e.clientX;sl0=sl.scrollLeft;sl.classList.add('drag')});
 addEventListener('pointerup',()=>{down=false;sl.classList.remove('drag')});
-addEventListener('pointermove',e=>{if(down){sl.scrollLeft=sl0-(e.clientX-sx)}});
+addEventListener('pointermove',e=>{if(down)sl.scrollLeft=sl0-(e.clientX-sx)});
 
-/* ---------- WORLD CANVAS: dot map with routes from Almaty ---------- */
+/* ---------- Карта: маршруты из Казахстана ---------- */
 (function(){
   const c=document.getElementById('world'),ctx=c.getContext('2d');
   let W,H,dots=[],t=0;
   const hub={x:.64,y:.40};
   const targets=[{x:.47,y:.30},{x:.20,y:.34},{x:.82,y:.38},{x:.60,y:.55},{x:.50,y:.62},{x:.88,y:.70},{x:.30,y:.70}];
-  // rough continents as ellipses (stylized)
-  const land=[[.22,.36,.11,.12],[.28,.66,.06,.13],[.49,.33,.07,.09],[.51,.60,.07,.15],[.66,.36,.17,.12],[.70,.55,.06,.06],[.86,.72,.06,.05]];
-  function inLand(x,y){return land.some(([cx,cy,rx,ry])=>((x-cx)/rx)**2+((y-cy)/ry)**2<1)}
+  const land=[[.22,.36,.12,.13],[.28,.66,.06,.14],[.49,.32,.07,.09],[.51,.60,.07,.15],[.66,.36,.18,.13],[.72,.55,.06,.06],[.86,.72,.06,.05]];
+  const inLand=(x,y)=>land.some(([cx,cy,rx,ry])=>((x-cx)/rx)**2+((y-cy)/ry)**2<1);
   function resize(){
     const r=devicePixelRatio||1;W=c.clientWidth;H=c.clientHeight;c.width=W*r;c.height=H*r;ctx.setTransform(r,0,0,r,0,0);
-    dots=[];const s=Math.max(9,W/90);
-    for(let y=s;y<H;y+=s)for(let x=s;x<W;x+=s){if(inLand(x/W,y/H))dots.push([x,y,Math.random()])}
+    dots=[];const s=Math.max(9,W/95);
+    for(let y=s;y<H;y+=s)for(let x=s;x<W;x+=s)if(inLand(x/W,y/H))dots.push([x,y,Math.random()]);
   }
   function draw(){
-    t+=0.008;ctx.clearRect(0,0,W,H);
-    dots.forEach(([x,y,r])=>{ctx.fillStyle=`rgba(232,220,198,${.12+.18*Math.sin(t*2+r*6)**2})`;ctx.beginPath();ctx.arc(x,y,1.3,0,7);ctx.fill()});
+    t+=.008;ctx.clearRect(0,0,W,H);
+    dots.forEach(([x,y,r])=>{ctx.fillStyle=`rgba(245,241,232,${.12+.2*Math.sin(t*2+r*6)**2})`;ctx.fillRect(x-1,y-1,2,2)});
     const hx=hub.x*W,hy=hub.y*H;
     targets.forEach((p,i)=>{
       const tx=p.x*W,ty=p.y*H,mx=(hx+tx)/2,my=Math.min(hy,ty)-Math.abs(hx-tx)*.35;
-      ctx.strokeStyle='rgba(214,176,122,.35)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(hx,hy);ctx.quadraticCurveTo(mx,my,tx,ty);ctx.stroke();
+      ctx.strokeStyle='rgba(198,163,106,.35)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(hx,hy);ctx.quadraticCurveTo(mx,my,tx,ty);ctx.stroke();
       const k=(t*.6+i/targets.length)%1,ik=1-k;
-      const px=ik*ik*hx+2*ik*k*mx+k*k*tx,py=ik*ik*hy+2*ik*k*my+k*k*ty;
-      ctx.fillStyle='#f3c98c';ctx.beginPath();ctx.arc(px,py,2.4,0,7);ctx.fill();
-      ctx.fillStyle='rgba(232,220,198,.7)';ctx.beginPath();ctx.arc(tx,ty,2.5,0,7);ctx.fill();
+      ctx.fillStyle='#F7E7C4';ctx.beginPath();ctx.arc(ik*ik*hx+2*ik*k*mx+k*k*tx,ik*ik*hy+2*ik*k*my+k*k*ty,2.4,0,7);ctx.fill();
+      ctx.fillStyle='rgba(245,241,232,.75)';ctx.beginPath();ctx.arc(tx,ty,2.5,0,7);ctx.fill();
     });
     const pr=(t*40)%30;
-    ctx.strokeStyle=`rgba(196,105,61,${1-pr/30})`;ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(hx,hy,6+pr,0,7);ctx.stroke();
-    ctx.fillStyle='#c4693d';ctx.beginPath();ctx.arc(hx,hy,5,0,7);ctx.fill();
+    ctx.strokeStyle=`rgba(198,163,106,${1-pr/30})`;ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(hx,hy,6+pr,0,7);ctx.stroke();
+    ctx.fillStyle='#C6A36A';ctx.beginPath();ctx.arc(hx,hy,5,0,7);ctx.fill();
     requestAnimationFrame(draw);
   }
   addEventListener('resize',resize);resize();draw();

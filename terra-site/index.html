@@ -522,6 +522,22 @@ footer{background:var(--ivory);padding:40px 0 28px}
 .pc-btns a.w{background:var(--navy);color:var(--ivory);border-color:var(--navy)}
 .pc-btns a.w:hover{background:var(--gold);border-color:var(--gold);color:var(--navy)}
 @media(max-width:760px){.plist{grid-template-columns:1fr}.pc-row{font-size:12px}}
+
+/* ---------- Тёмно-синий только на первом экране ---------- */
+.hero,.loader{background:var(--navy)}
+.hero{color:var(--ivory)}
+.hero-bg{background:radial-gradient(ellipse 50% 40% at 50% 40%,rgba(198,163,106,.20),transparent 70%),radial-gradient(ellipse 90% 60% at 50% 115%,#0A1628,transparent 70%)}
+.hero .growth{opacity:.45}
+.hero .growth i.w{background:var(--ivory);opacity:.5}
+.hero .eyebrow,.hero .slogan{color:var(--gold)}
+.hero h1 em{color:var(--gold)}
+.hero .slogan span{color:rgba(245,241,232,.6)}
+.hero .services{color:rgba(245,241,232,.8)}
+.hero .est{color:rgba(245,241,232,.55)}
+.hero .logo{filter:drop-shadow(0 0 30px rgba(198,163,106,.35))}
+.nav:not(.scrolled) ul a{color:rgba(245,241,232,.72)}
+.nav:not(.scrolled) ul a:hover{color:var(--ivory)}
+.nav:not(.scrolled) .cta{color:var(--gold)}
 </style>
 </head>
 <body>

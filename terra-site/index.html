@@ -339,6 +339,30 @@ footer{background:var(--deep);border-top:1px solid var(--line);padding:50px 0 34
 .office .links a:hover{background:var(--navy);color:var(--gold);border-color:var(--navy)}
 @media(max-width:760px){.offices{grid-template-columns:1fr}}
 
+
+/* ---------- SLIM ---------- */
+.mini-stats{display:flex;gap:34px;flex-wrap:wrap;margin-top:34px;padding-top:28px;border-top:1px solid rgba(14,31,58,.15)}
+.mini-stats b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(28px,3vw,40px);line-height:1;color:var(--navy);white-space:nowrap}
+.mini-stats small{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#9c7a43;font-weight:500}
+.area{font-family:var(--serif);font-size:clamp(26px,2.6vw,34px);color:var(--gold);line-height:1;margin-top:18px}
+.pcard h3{margin-top:8px;font-size:20px}
+.sk-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.sk-grid .ph{aspect-ratio:4/3;background:#fff;background-image:linear-gradient(rgba(14,31,58,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(14,31,58,.06) 1px,transparent 1px);background-size:22px 22px}
+.build-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.bcard{border:1px solid var(--line);background:var(--navy);transition:transform .6s var(--ease),border-color .4s}
+.bcard.in:hover{transform:translateY(-6px);border-color:var(--gold)}
+.bcard .ph{aspect-ratio:4/5;border:0}
+.bcard .body{padding:22px 24px 26px}
+.bcard h3{font-family:var(--serif);font-weight:400;font-size:20px;margin-top:8px}
+.bcard .meta{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--text-dim);display:flex;justify-content:space-between;margin-top:6px}
+.status{position:absolute;top:16px;left:16px;display:flex;align-items:center;gap:8px;background:rgba(10,22,40,.8);border:1px solid rgba(198,163,106,.5);padding:7px 12px;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.status i{width:7px;height:7px;border-radius:50%;background:var(--gold);animation:blink 1.4s infinite}
+@keyframes blink{50%{opacity:.25}}
+.addr{display:flex;justify-content:center;flex-wrap:wrap;gap:16px 50px;margin-top:30px;font-size:15px;color:var(--text-dim)}
+.addr b{display:block;font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);font-weight:500;margin-bottom:4px}
+@media(max-width:900px){.sk-grid{grid-template-columns:repeat(2,1fr)}.build-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.sk-grid{gap:10px}.build-grid{grid-template-columns:1fr}}
+
 .fab{position:fixed;right:20px;bottom:20px;z-index:60;width:58px;height:58px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.4);transform:scale(0);transition:transform .5s var(--ease)}
 .fab.show{transform:scale(1)}
 .fab svg{width:28px;height:28px;fill:#fff}
@@ -378,8 +402,8 @@ footer{background:var(--deep);border-top:1px solid var(--line);padding:50px 0 34
     <ul>
       <li><a href="#about">О компании</a></li>
       <li><a href="#projects">Проекты</a></li>
-      <li><a href="#structure">Направления</a></li>
-      <li><a href="#offices">Офисы</a></li>
+      <li><a href="#sketches">Эскизы</a></li>
+      <li><a href="#building">Объекты</a></li>
       <li><a href="#contact">Контакты</a></li>
     </ul>
     <a class="cta" href="#contact">Связаться</a>
@@ -404,14 +428,11 @@ footer{background:var(--deep);border-top:1px solid var(--line);padding:50px 0 34
   </div>
 </section>
 
-<!-- О КОМПАНИИ (эскиз: фото + текст) -->
+<!-- О КОМПАНИИ -->
 <section class="about light pad" id="about">
   <div class="container about-grid">
     <div class="frame reveal left">
-      <div class="ph">
-        <!-- Вставьте фото: <img src="images/about.jpg" alt="TERRA"> -->
-        <div class="tag"><svg><use href="#img"/></svg>Место для фото<small>Команда / объект · тёплый свет, геометрия</small></div>
-      </div>
+      <div class="ph"><!-- images/about.jpg --><div class="tag"><svg><use href="#img"/></svg>Фото компании</div></div>
       <div class="badge">
         <svg viewBox="0 0 124 124"><defs><path id="c" d="M62,62 m-47,0 a47,47 0 1,1 94,0 a47,47 0 1,1 -94,0"/></defs><text font-size="9.4" letter-spacing="3.4" fill="#C6A36A" font-family="Montserrat" font-weight="500"><textPath href="#c">ESTABLISHED · TERRA · KAZAKHSTAN ·</textPath></text></svg>
         <b>2019</b>
@@ -419,11 +440,13 @@ footer{background:var(--deep);border-top:1px solid var(--line);padding:50px 0 34
     </div>
     <div>
       <div class="num reveal">01 — О компании</div>
-      <h2 class="h2 split" data-split>Строительная компания <em>полного цикла</em></h2>
-      <p class="reveal" data-d="1"><b style="font-weight:600">TERRA Construction Kazakhstan</b> с 2019 года проектирует и возводит коммерческие здания, жилые комплексы, склады и заводы, а также выполняет ремонт под ключ — от черновой отделки до передачи ключей.</p>
-      <p class="reveal" data-d="2">Наш знак — силуэт города из вертикальных линий. Линии растут вверх, как здания, которые мы строим: точно, ровно, на века.</p>
-      <p class="reveal" data-d="3">Сегодня в команде TERRA — 42 специалиста: инженеры, архитекторы, прорабы, сметчики и рабочие бригады. За плечами компании более 11 реализованных проектов общей площадью свыше 107 000 м². Головной офис находится в Алматы.</p>
-      <div class="pillrow reveal" data-d="4"><span class="pill">Строительство</span><span class="pill">Проектирование</span><span class="pill">Консалтинг</span></div>
+      <h2 class="h2 split" data-split>Компания <em>полного цикла</em></h2>
+      <p class="reveal" data-d="1">TERRA Construction Kazakhstan — строительство, проектирование и консалтинг в Алматы с 2019 года.</p>
+      <div class="mini-stats reveal" data-d="2">
+        <div><b><span data-count="107000" data-sep>0</span> м²</b><small>построено</small></div>
+        <div><b><span data-count="11">0</span>+</b><small>проектов</small></div>
+        <div><b><span data-count="42">0</span></b><small>специалиста</small></div>
+      </div>
     </div>
   </div>
 </section>
@@ -433,30 +456,12 @@ footer{background:var(--deep);border-top:1px solid var(--line);padding:50px 0 34
   <div class="track"><div class="item"><span data-logo></span><span>TERRA</span><em>Строительство</em><span class="dot"></span><span data-logo></span><span>TERRA</span><em>Проектирование</em><span class="dot"></span><span data-logo></span><span>TERRA</span><em>Консалтинг</em><span class="dot"></span></div></div>
 </div>
 
-<!-- ЧТО МЫ СТРОИМ (из брендбука) -->
-<section class="pad">
-  <div class="container">
-    <div class="head">
-      <div>
-        <div class="num reveal">02 — Что мы строим</div>
-        <h2 class="h2 split" data-split>Объекты, которые <em>служат десятилетиями</em></h2>
-      </div>
-    </div>
-    <div class="tiles">
-      <div class="tile reveal" data-d="1"><div class="n">01</div><h3>Коммерческие здания</h3><p>Бизнес-центры, ТРЦ, офисы</p><div class="lines" data-lines></div></div>
-      <div class="tile reveal" data-d="2"><div class="n">02</div><h3>Жилые комплексы</h3><p>ЖК комфорт- и бизнес-класса</p><div class="lines" data-lines></div></div>
-      <div class="tile reveal" data-d="3"><div class="n">03</div><h3>Склады и заводы</h3><p>Промышленные и логистические объекты</p><div class="lines" data-lines></div></div>
-      <div class="tile g reveal" data-d="4"><div class="n">04</div><h3>Ремонт под ключ</h3><p>Квартиры, дома, офисы, коммерция</p><div class="lines" data-lines></div></div>
-    </div>
-  </div>
-</section>
-
-<!-- НАШИ ПРОЕКТЫ (эскиз: фото + 4 видео) -->
+<!-- ПРОЕКТЫ -->
 <section class="pad deep" id="projects">
   <div class="container">
     <div class="head">
       <div>
-        <div class="num reveal">03 — Портфолио</div>
+        <div class="num reveal">02 — Портфолио</div>
         <h2 class="h2 split" data-split>Наши <em>проекты</em></h2>
       </div>
       <div class="reveal" data-d="2" style="display:flex;align-items:center;gap:24px">
@@ -465,69 +470,72 @@ footer{background:var(--deep);border-top:1px solid var(--line);padding:50px 0 34
       </div>
     </div>
     <div class="slider" id="slider">
-      <!-- Карточка проекта: замените блок .tag на <img src="images/p1.jpg" alt=""> -->
-      <article class="pcard reveal" data-d="1"><div class="ph"><div class="tag"><svg><use href="#img"/></svg>Фото проекта</div></div><h3>[ Название проекта ]</h3><div class="meta"><span>[ Город ]</span><span>[ Год · м² ]</span></div></article>
-      <article class="pcard reveal" data-d="2"><div class="ph"><div class="tag"><svg><use href="#img"/></svg>Фото проекта</div></div><h3>[ Название проекта ]</h3><div class="meta"><span>[ Город ]</span><span>[ Год · м² ]</span></div></article>
-      <article class="pcard reveal" data-d="3"><div class="ph"><div class="tag"><svg><use href="#img"/></svg>Фото проекта</div></div><h3>[ Название проекта ]</h3><div class="meta"><span>[ Город ]</span><span>[ Год · м² ]</span></div></article>
-      <article class="pcard reveal" data-d="4"><div class="ph"><div class="tag"><svg><use href="#img"/></svg>Фото проекта</div></div><h3>[ Название проекта ]</h3><div class="meta"><span>[ Город ]</span><span>[ Год · м² ]</span></div></article>
-      <article class="pcard reveal" data-d="4"><div class="ph"><div class="tag"><svg><use href="#img"/></svg>Фото проекта</div></div><h3>[ Название проекта ]</h3><div class="meta"><span>[ Город ]</span><span>[ Год · м² ]</span></div></article>
+      <article class="pcard reveal" data-d="1"><div class="ph"><!-- images/projects/1.jpg --><div class="tag"><svg><use href="#img"/></svg>Проект 01</div></div><div class="area"><span>[ 0 000 ]</span> м²</div><h3>[ Название объекта ]</h3><div class="meta"><span>Алматы</span><span>[ Год ]</span></div></article>
+      <article class="pcard reveal" data-d="2"><div class="ph"><!-- images/projects/2.jpg --><div class="tag"><svg><use href="#img"/></svg>Проект 02</div></div><div class="area"><span>[ 0 000 ]</span> м²</div><h3>[ Название объекта ]</h3><div class="meta"><span>Алматы</span><span>[ Год ]</span></div></article>
+      <article class="pcard reveal" data-d="3"><div class="ph"><!-- images/projects/3.jpg --><div class="tag"><svg><use href="#img"/></svg>Проект 03</div></div><div class="area"><span>[ 0 000 ]</span> м²</div><h3>[ Название объекта ]</h3><div class="meta"><span>Алматы</span><span>[ Год ]</span></div></article>
+      <article class="pcard reveal" data-d="4"><div class="ph"><!-- images/projects/4.jpg --><div class="tag"><svg><use href="#img"/></svg>Проект 04</div></div><div class="area"><span>[ 0 000 ]</span> м²</div><h3>[ Название объекта ]</h3><div class="meta"><span>Алматы</span><span>[ Год ]</span></div></article>
+      <article class="pcard reveal" data-d="4"><div class="ph"><!-- images/projects/5.jpg --><div class="tag"><svg><use href="#img"/></svg>Проект 05</div></div><div class="area"><span>[ 0 000 ]</span> м²</div><h3>[ Название объекта ]</h3><div class="meta"><span>Алматы</span><span>[ Год ]</span></div></article>
+      <article class="pcard reveal" data-d="4"><div class="ph"><!-- images/projects/6.jpg --><div class="tag"><svg><use href="#img"/></svg>Проект 06</div></div><div class="area"><span>[ 0 000 ]</span> м²</div><h3>[ Название объекта ]</h3><div class="meta"><span>Алматы</span><span>[ Год ]</span></div></article>
     </div>
 
+    <div class="num reveal" style="margin-top:90px">03 — Видео</div>
     <div class="videos">
-      <!-- Видео: <video src="videos/1.mp4" autoplay muted loop playsinline></video> -->
-      <div class="v reveal zoom"><div class="ph"><div class="tag"><span class="play"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span>Видео 01<small>Объект / процесс строительства</small></div></div></div>
-      <div class="v reveal zoom" data-d="1"><div class="ph"><div class="tag"><span class="play"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span>Видео 02<small>Объект / процесс строительства</small></div></div></div>
-      <div class="v reveal zoom"><div class="ph"><div class="tag"><span class="play"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span>Видео 03<small>Объект / процесс строительства</small></div></div></div>
-      <div class="v reveal zoom" data-d="1"><div class="ph"><div class="tag"><span class="play"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span>Видео 04<small>Объект / процесс строительства</small></div></div></div>
+      <!-- videos/1.mp4 … videos/4.mp4 -->
+      <div class="v reveal zoom"><div class="ph"><div class="tag"><span class="play"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span>Видео 01</div></div></div>
+      <div class="v reveal zoom" data-d="1"><div class="ph"><div class="tag"><span class="play"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span>Видео 02</div></div></div>
+      <div class="v reveal zoom"><div class="ph"><div class="tag"><span class="play"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span>Видео 03</div></div></div>
+      <div class="v reveal zoom" data-d="1"><div class="ph"><div class="tag"><span class="play"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span>Видео 04</div></div></div>
     </div>
   </div>
 </section>
 
-<!-- Золотая бегущая строка со слоганом -->
+<!-- Золотая бегущая строка -->
 <div class="marquee gold rev" data-marquee>
   <div class="track"><div class="item"><span data-logo></span><em>TERRA</em><span>Будущее с нами</span><span class="dot"></span><em>Болашақ бізбен бірге</em><span class="dot"></span><span>The future is with us</span><span class="dot"></span></div></div>
 </div>
 
-<!-- В НАШЕЙ КОМПАНИИ -->
-<section class="pad deep">
-  <div class="container">
-    <div class="num reveal">04 — В нашей компании</div>
-    <p class="values-text split" data-split>Для нас стройка — это не просто здание. Это <span class="hl">сроки и смета,</span> которые не меняются, <span class="hl">качество</span> в каждой линии и шве и <span class="hl">ответственность</span> перед каждым заказчиком.</p>
-    <div class="vgrid">
-      <div class="vitem reveal" data-d="1"><div class="n">/01</div><h3>Надёжность</h3><p>Сроки и смета, которые не меняются.</p></div>
-      <div class="vitem reveal" data-d="2"><div class="n">/02</div><h3>Точность</h3><p>Качество в каждой линии и шве.</p></div>
-      <div class="vitem reveal" data-d="3"><div class="n">/03</div><h3>Премиальность</h3><p>Материалы, решения и сервис высокого уровня.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- ПОЧЕМУ TERRA -->
-<section class="pad light" id="why">
+<!-- ЭСКИЗЫ -->
+<section class="pad light" id="sketches">
   <div class="container">
     <div class="head">
       <div>
-        <div class="num reveal">05 — Почему TERRA</div>
-        <h2 class="h2 split" data-split>Почему нам <em>доверяют</em></h2>
+        <div class="num reveal">04 — Эскизы</div>
+        <h2 class="h2 split" data-split>От <em>эскиза</em> к зданию</h2>
       </div>
-      <p class="lead reveal" data-d="2">Спокойно, уверенно, по делу. Мы отвечаем за результат на каждом этапе — от первого эскиза до гарантийного обслуживания.</p>
     </div>
-    <div class="why-grid">
-      <div class="why reveal" data-d="1"><div class="n">01</div><h3>Полный цикл</h3><p>Проектирование, строительство и консалтинг в одной компании: один договор и одна зона ответственности.</p></div>
-      <div class="why reveal" data-d="2"><div class="n">02</div><h3>Фиксированная смета</h3><p>Стоимость и сроки согласуем до начала работ и закрепляем в договоре. Без сюрпризов в процессе.</p></div>
-      <div class="why reveal" data-d="3"><div class="n">03</div><h3>Собственная команда</h3><p>42 специалиста в штате: инженеры, архитекторы, прорабы, сметчики и рабочие бригады.</p></div>
-      <div class="why reveal" data-d="1"><div class="n">04</div><h3>Контроль качества</h3><p>Приёмка каждого этапа, проверка материалов и технический надзор. Каждый принятый этап — «Проверено ОТК».</p></div>
-      <div class="why reveal" data-d="2"><div class="n">05</div><h3>Прозрачная отчётность</h3><p>Регулярные фото- и видеоотчёты, понятный график работ и акты, которые легко проверить.</p></div>
-      <div class="why reveal" data-d="3"><div class="n">06</div><h3>Гарантия и сервис</h3><p>Гарантийные обязательства на выполненные работы и сервис TERRA после сдачи объекта.</p></div>
+    <div class="sk-grid">
+      <div class="ph reveal zoom" data-d="1"><!-- images/sketches/1.jpg --><div class="tag"><svg><use href="#img"/></svg>Эскиз 01</div></div>
+      <div class="ph reveal zoom" data-d="2"><!-- images/sketches/2.jpg --><div class="tag"><svg><use href="#img"/></svg>Эскиз 02</div></div>
+      <div class="ph reveal zoom" data-d="3"><!-- images/sketches/3.jpg --><div class="tag"><svg><use href="#img"/></svg>Эскиз 03</div></div>
+      <div class="ph reveal zoom" data-d="1"><!-- images/sketches/4.jpg --><div class="tag"><svg><use href="#img"/></svg>Эскиз 04</div></div>
+      <div class="ph reveal zoom" data-d="2"><!-- images/sketches/5.jpg --><div class="tag"><svg><use href="#img"/></svg>Эскиз 05</div></div>
+      <div class="ph reveal zoom" data-d="3"><!-- images/sketches/6.jpg --><div class="tag"><svg><use href="#img"/></svg>Эскиз 06</div></div>
     </div>
   </div>
 </section>
 
-<!-- FROM CENTRAL ASIA TO THE WORLD -->
+<!-- СТРОЯЩИЕСЯ ОБЪЕКТЫ -->
+<section class="pad deep" id="building">
+  <div class="container">
+    <div class="head">
+      <div>
+        <div class="num reveal">05 — Строятся сейчас</div>
+        <h2 class="h2 split" data-split>Будущие <em>объекты</em></h2>
+      </div>
+    </div>
+    <div class="build-grid">
+      <article class="bcard reveal" data-d="1"><div class="ph"><!-- images/building/1.jpg --><div class="tag"><svg><use href="#img"/></svg>Объект 01<small>Фото или визуализация</small></div><span class="status"><i></i>Строится</span></div><div class="body"><div class="area"><span>[ 0 000 ]</span> м²</div><h3>[ Название объекта ]</h3><div class="meta"><span>Алматы</span><span>Сдача: [ 202_ ]</span></div></div></article>
+      <article class="bcard reveal" data-d="2"><div class="ph"><!-- images/building/2.jpg --><div class="tag"><svg><use href="#img"/></svg>Объект 02<small>Фото или визуализация</small></div><span class="status"><i></i>Строится</span></div><div class="body"><div class="area"><span>[ 0 000 ]</span> м²</div><h3>[ Название объекта ]</h3><div class="meta"><span>Алматы</span><span>Сдача: [ 202_ ]</span></div></div></article>
+      <article class="bcard reveal" data-d="3"><div class="ph"><!-- images/building/3.jpg --><div class="tag"><svg><use href="#img"/></svg>Объект 03<small>Фото или визуализация</small></div><span class="status"><i></i>Строится</span></div><div class="body"><div class="area"><span>[ 0 000 ]</span> м²</div><h3>[ Название объекта ]</h3><div class="meta"><span>Алматы</span><span>Сдача: [ 202_ ]</span></div></div></article>
+    </div>
+  </div>
+</section>
+
+<!-- КАРТА -->
 <section class="world pad">
   <div class="container">
     <div class="num reveal">06 — География</div>
     <h2 class="h2 split" data-split>From Central Asia <em>to the World</em></h2>
-    <p class="lead reveal" data-d="1" style="margin-top:22px">Все проекты TERRA реализованы в Алматы — крупнейшем городе Казахстана и деловом центре Центральной Азии.</p>
     <div class="world-box kzbox reveal zoom">
       <canvas id="kz"></canvas>
       <div class="world-label">Central Asia · Казахстан<b>г. Алматы</b></div>
@@ -547,7 +555,7 @@ footer{background:var(--deep);border-top:1px solid var(--line);padding:50px 0 34
   <div class="track"><div class="item"><span data-logo></span><span>TERRA</span><em>Construction</em><span class="dot"></span><span data-logo></span><span>TERRA</span><em>Design</em><span class="dot"></span><span data-logo></span><span>TERRA</span><em>Consulting</em><span class="dot"></span></div></div>
 </div>
 
-<!-- HOLDING STRUCTURE + ЦИФРЫ -->
+<!-- СТРУКТУРА -->
 <section class="pad light" id="structure">
   <div class="container">
     <div class="head">
@@ -555,108 +563,14 @@ footer{background:var(--deep);border-top:1px solid var(--line);padding:50px 0 34
         <div class="num reveal">07 — Структура</div>
         <h2 class="h2 split" data-split>TERRA <em>Holding</em> Structure</h2>
       </div>
-      <p class="lead reveal" data-d="2">Три направления — одна команда. Сопровождаем проект на любом этапе: от идеи и чертежа до сдачи объекта.</p>
     </div>
-
     <div class="tree" id="tree">
       <div class="tree-root reveal zoom"><div data-logo></div><small>Holding</small></div>
       <div class="tree-lines"><span class="v"></span><span class="h"></span><span class="d d1"></span><span class="d d2"></span><span class="d d3"></span></div>
       <div class="branches">
-        <div class="branch reveal" data-d="1">
-          <div class="ico"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V9l7-5 7 5v12M9 21v-6h6v6"/></svg></div>
-          <h3>Строительство</h3><div class="en">Construction</div>
-          <p>Коммерческие здания, жилые комплексы, склады и заводы. Ремонт под ключ.</p>
-          <ul><li>Генеральный подряд</li><li>Монолитные работы</li><li><span class="fill">[ Дополнительная услуга ]</span></li></ul>
-        </div>
-        <div class="branch reveal" data-d="2">
-          <div class="ico"><svg viewBox="0 0 24 24"><path d="M3 21l6-6M14 4l6 6-9 9H5v-6z"/><path d="M12 6l6 6"/></svg></div>
-          <h3>Проектирование</h3><div class="en">Design</div>
-          <p>Архитектурное и инженерное проектирование — от концепции до рабочей документации.</p>
-          <ul><li>Архитектурный проект</li><li>Инженерные сети</li><li><span class="fill">[ Дополнительная услуга ]</span></li></ul>
-        </div>
-        <div class="branch reveal" data-d="3">
-          <div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
-          <h3>Консалтинг</h3><div class="en">Consulting</div>
-          <p>Управление строительными проектами, технический надзор и экспертиза.</p>
-          <ul><li>Управление проектом</li><li>Технический аудит</li><li><span class="fill">[ Дополнительная услуга ]</span></li></ul>
-        </div>
-      </div>
-    </div>
-
-    <div class="stats">
-      <div class="stat reveal" data-d="1"><div class="bars" data-bars></div><div class="val"><span data-count="107000" data-sep>0</span> <sup>м²</sup></div><div class="lbl">Построено</div></div>
-      <div class="stat reveal" data-d="2"><div class="bars" data-bars></div><div class="val"><span data-count="42">0</span></div><div class="lbl">Сотрудника в команде</div></div>
-      <div class="stat reveal" data-d="3"><div class="bars" data-bars></div><div class="val"><span data-count="11">0</span><sup>+</sup></div><div class="lbl">Реализованных проектов</div></div>
-      <div class="stat reveal" data-d="4"><div class="bars" data-bars></div><div class="val"><span data-count="2019" data-from="1990">0</span></div><div class="lbl">Год основания</div></div>
-    </div>
-  </div>
-</section>
-
-<!-- КАК МЫ РАБОТАЕМ -->
-<section class="pad" id="process">
-  <div class="container">
-    <div class="head">
-      <div>
-        <div class="num reveal">08 — Как мы работаем</div>
-        <h2 class="h2 split" data-split>От идеи <em>до ключей</em></h2>
-      </div>
-      <p class="lead reveal" data-d="2">Пять понятных этапов. На каждом вы знаете, что происходит на объекте и сколько это стоит.</p>
-    </div>
-    <div class="steps reveal" data-steps>
-      <span class="prog"></span>
-      <div class="step"><div class="dot"><span>01</span></div><h3>Знакомство</h3><p>Обсуждаем задачу, бюджет и сроки. Выезжаем на объект и изучаем участок.</p></div>
-      <div class="step"><div class="dot"><span>02</span></div><h3>Проект</h3><p>Разрабатываем концепцию, архитектурные и инженерные решения.</p></div>
-      <div class="step"><div class="dot"><span>03</span></div><h3>Смета и договор</h3><p>Фиксируем стоимость, график работ и ответственность сторон.</p></div>
-      <div class="step"><div class="dot"><span>04</span></div><h3>Строительство</h3><p>Ведём работы под контролем прораба и технадзора, регулярно отчитываемся.</p></div>
-      <div class="step"><div class="dot"><span>05</span></div><h3>Сдача объекта</h3><p>Передаём ключи и документацию, берём объект на гарантийное обслуживание.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- FAQ -->
-<section class="pad deep" id="faq">
-  <div class="container">
-    <div class="num reveal">09 — Вопросы</div>
-    <h2 class="h2 split" data-split style="margin-bottom:50px">Частые <em>вопросы</em></h2>
-    <div class="faq reveal">
-      <details open><summary>Какие объекты вы строите?<i></i></summary><div class="ans">Коммерческие здания (бизнес-центры, ТРЦ, офисы), жилые комплексы комфорт- и бизнес-класса, склады и производственные объекты. Также выполняем ремонт под ключ квартир, домов, офисов и коммерческих помещений.</div></details>
-      <details><summary>Сколько стоит строительство или ремонт?<i></i></summary><div class="ans">Стоимость зависит от площади, назначения объекта и выбранных материалов. После встречи и выезда на объект мы готовим подробную смету — она фиксируется в договоре и не меняется в процессе.</div></details>
-      <details><summary>Сколько времени занимает проект?<i></i></summary><div class="ans">Сроки определяются на этапе планирования и прописываются в графике работ. На протяжении всего проекта вы получаете регулярные фото- и видеоотчёты.</div></details>
-      <details><summary>Можно заказать только проектирование или консалтинг?<i></i></summary><div class="ans">Да. Каждое направление холдинга работает и самостоятельно: можно заказать только проект, технический надзор, аудит или управление строительным проектом.</div></details>
-      <details><summary>Даёте ли вы гарантию?<i></i></summary><div class="ans">Да, на выполненные работы действуют гарантийные обязательства. После сдачи объекта сервис TERRA продолжает обслуживание по гарантии.</div></details>
-      <details><summary>Как начать работу с TERRA?<i></i></summary><div class="ans">Напишите нам в WhatsApp или позвоните — мы назначим встречу в одном из наших офисов в Алматы: в мкр. Жетысу-4, 18а или на пр. Аль-Фараби, 100.</div></details>
-    </div>
-  </div>
-</section>
-
-<!-- ОФИСЫ -->
-<section class="pad light" id="offices">
-  <div class="container">
-    <div class="head">
-      <div>
-        <div class="num reveal">10 — Офисы</div>
-        <h2 class="h2 split" data-split>Наши офисы <em>в Алматы</em></h2>
-      </div>
-      <p class="lead reveal" data-d="2">Приезжайте на встречу — покажем проекты, обсудим задачу и подготовим предложение.</p>
-    </div>
-    <div class="offices">
-      <div class="office reveal" data-d="1">
-        <div class="ph"><div class="tag"><svg><use href="#img"/></svg>Фото офиса</div></div>
-        <div class="body">
-          <div class="lbl">Офис 01</div>
-          <h3>мкр. Жетысу-4, 18а</h3>
-          <p>г. Алматы, Казахстан<br>Пн–Пт, 09:00–18:00 <span class="fill">[уточнить]</span></p>
-          <div class="links"><a href="https://2gis.kz/almaty/search/%D0%96%D0%B5%D1%82%D1%8B%D1%81%D1%83-4%2018%D0%B0" target="_blank" rel="noopener">2ГИС</a><a href="https://www.google.com/maps/search/?api=1&amp;query=%D0%90%D0%BB%D0%BC%D0%B0%D1%82%D1%8B%2C%20%D0%96%D0%B5%D1%82%D1%8B%D1%81%D1%83-4%2C%2018%D0%B0" target="_blank" rel="noopener">Google Maps</a></div>
-        </div>
-      </div>
-      <div class="office reveal" data-d="2">
-        <div class="ph"><div class="tag"><svg><use href="#img"/></svg>Фото офиса</div></div>
-        <div class="body">
-          <div class="lbl">Офис 02</div>
-          <h3>пр. Аль-Фараби, 100</h3>
-          <p>г. Алматы, Казахстан<br>Пн–Пт, 09:00–18:00 <span class="fill">[уточнить]</span></p>
-          <div class="links"><a href="https://2gis.kz/almaty/search/%D0%90%D0%BB%D1%8C-%D0%A4%D0%B0%D1%80%D0%B0%D0%B1%D0%B8%20100" target="_blank" rel="noopener">2ГИС</a><a href="https://www.google.com/maps/search/?api=1&amp;query=%D0%90%D0%BB%D0%BC%D0%B0%D1%82%D1%8B%2C%20%D0%90%D0%BB%D1%8C-%D0%A4%D0%B0%D1%80%D0%B0%D0%B1%D0%B8%20100" target="_blank" rel="noopener">Google Maps</a></div>
-        </div>
+        <div class="branch reveal" data-d="1"><div class="ico"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V9l7-5 7 5v12M9 21v-6h6v6"/></svg></div><h3>Строительство</h3><div class="en">Construction</div><p>Коммерческие и жилые здания, склады, ремонт под ключ.</p></div>
+        <div class="branch reveal" data-d="2"><div class="ico"><svg viewBox="0 0 24 24"><path d="M3 21l6-6M14 4l6 6-9 9H5v-6z"/><path d="M12 6l6 6"/></svg></div><h3>Проектирование</h3><div class="en">Design</div><p>Архитектура и инженерные решения.</p></div>
+        <div class="branch reveal" data-d="3"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div><h3>Консалтинг</h3><div class="en">Consulting</div><p>Управление проектом и технадзор.</p></div>
       </div>
     </div>
   </div>
@@ -665,10 +579,10 @@ footer{background:var(--deep);border-top:1px solid var(--line);padding:50px 0 34
 <!-- КОНТАКТЫ -->
 <section class="contact pad" id="contact">
   <div class="container">
-    <div class="num reveal" style="justify-content:center">11 — Контакты</div>
+    <div class="num reveal" style="justify-content:center">08 — Контакты</div>
     <h2 class="big split" data-split>Будущее <em>с нами</em></h2>
     <div class="kz reveal" data-d="1">Болашақ бізбен бірге</div>
-    <p class="lead reveal" data-d="2" style="margin:26px auto 0">Расскажите о вашем проекте — мы свяжемся с вами в течение рабочего дня.</p>
+    <div class="addr reveal" data-d="2"><span><b>Офис 01</b>мкр. Жетысу-4, 18а</span><span><b>Офис 02</b>пр. Аль-Фараби, 100</span></div>
     <div class="socials">
       <!-- !!! Замените номер: wa.me/7XXXXXXXXXX -->
       <a class="soc wa reveal" data-d="1" href="https://wa.me/77000000000" target="_blank" rel="noopener"><svg><use href="#wa"/></svg>WhatsApp</a>

@@ -491,6 +491,37 @@ footer{background:var(--ivory);padding:40px 0 28px}
 .fab{width:50px;height:50px}
 .fab svg{width:24px;height:24px}
 @media(max-width:860px){.about-grid{grid-template-columns:1fr}.badge{right:8px}}
+
+/* ---------- PROJECT CARDS ---------- */
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:-12px 0 28px}
+.chips button{font:500 11px var(--sans);letter-spacing:.14em;text-transform:uppercase;padding:10px 18px;border-radius:40px;border:1px solid var(--line);background:#fff;color:var(--navy);cursor:pointer;transition:.3s}
+.chips button:hover{border-color:var(--gold)}
+.chips button.on{background:var(--navy);border-color:var(--navy);color:var(--ivory)}
+.plist{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.pc{background:#fff;border-radius:24px;padding:10px;box-shadow:0 1px 0 var(--line),0 14px 40px rgba(14,31,58,.06);transition:transform .6s var(--ease),box-shadow .5s}
+.pc.in:hover{transform:translateY(-6px);box-shadow:0 24px 60px rgba(14,31,58,.12)}
+.pc.hide{display:none}
+.pc.pop{animation:pcpop .7s var(--ease)}
+@keyframes pcpop{from{opacity:0;transform:translateY(20px) scale(.98)}to{opacity:1;transform:none}}
+.pc-img{aspect-ratio:16/10;border-radius:18px;border:0}
+.pills{position:absolute;top:14px;left:14px;display:flex;gap:8px;flex-wrap:wrap;z-index:2}
+.pills span{font-size:11px;font-weight:500;padding:7px 12px;border-radius:30px;display:flex;align-items:center;gap:7px}
+.p-type{background:rgba(255,255,255,.92);color:var(--navy)}
+.p-st.done{background:var(--navy);color:var(--ivory)}
+.p-st.build{background:var(--gold);color:var(--navy)}
+.p-st.build i{width:6px;height:6px;border-radius:50%;background:var(--navy);animation:blink 1.4s infinite}
+.pc-body{padding:18px 14px 8px}
+.pc h3{font-family:var(--serif);font-weight:400;font-size:clamp(22px,2.2vw,28px);line-height:1.15}
+.pc-addr{font-size:13px;color:var(--text-dim);margin-top:6px}
+.pc-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:16px 0;font-size:13px;color:var(--navy);white-space:nowrap}
+.pc-row .g{color:var(--gold-d);font-weight:600}
+.pc-row i{width:1px;height:16px;background:var(--line)}
+.pc-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pc-btns a{text-align:center;font-size:12px;font-weight:500;padding:12px 10px;border-radius:12px;border:1px solid var(--line);transition:.3s}
+.pc-btns a:hover{border-color:var(--navy)}
+.pc-btns a.w{background:var(--navy);color:var(--ivory);border-color:var(--navy)}
+.pc-btns a.w:hover{background:var(--gold);border-color:var(--gold);color:var(--navy)}
+@media(max-width:760px){.plist{grid-template-columns:1fr}.pc-row{font-size:12px}}
 </style>
 </head>
 <body>
@@ -524,7 +555,6 @@ footer{background:var(--ivory);padding:40px 0 28px}
       <li><a href="#about">О компании</a></li>
       <li><a href="#projects">Проекты</a></li>
       <li><a href="#sketches">Эскизы</a></li>
-      <li><a href="#building">Объекты</a></li>
       <li><a href="#contact">Контакты</a></li>
     </ul>
     <a class="cta" href="#contact">Связаться</a>
@@ -583,20 +613,76 @@ footer{background:var(--ivory);padding:40px 0 28px}
     <div class="head">
       <div>
         <div class="num reveal">02 — Портфолио</div>
-        <h2 class="h2 split" data-split>Наши <em>проекты</em></h2>
-      </div>
-      <div class="reveal" data-d="2" style="display:flex;align-items:center;gap:24px">
-        <div class="swipe-hint"><svg viewBox="0 0 24 24"><path d="M9 11V5a1.5 1.5 0 013 0v5m0-1a1.5 1.5 0 013 0v2m0-1a1.5 1.5 0 013 0v4a6 6 0 01-6 6h-1a6 6 0 01-5-2.7L4 14a1.5 1.5 0 012.5-1.6L9 15"/><path d="M17 3l3 2-3 2"/></svg>Листайте</div>
-        <div class="sl-btns"><button data-sl="-1" aria-label="Назад">←</button><button data-sl="1" aria-label="Вперёд">→</button></div>
+        <h2 class="h2 split" data-split>Проекты <em>TERRA</em></h2>
       </div>
     </div>
-    <div class="slider" id="slider">
-      <article class="pcard reveal" data-d="1"><div class="ph"><!-- images/projects/1.jpg --><div class="tag"><svg><use href="#img"/></svg>Проект 01</div></div><div class="area"><span>[ 0 000 ]</span> м²</div><h3>[ Название объекта ]</h3><div class="meta"><span>Алматы</span><span>[ Год ]</span></div></article>
-      <article class="pcard reveal" data-d="2"><div class="ph"><!-- images/projects/2.jpg --><div class="tag"><svg><use href="#img"/></svg>Проект 02</div></div><div class="area"><span>[ 0 000 ]</span> м²</div><h3>[ Название объекта ]</h3><div class="meta"><span>Алматы</span><span>[ Год ]</span></div></article>
-      <article class="pcard reveal" data-d="3"><div class="ph"><!-- images/projects/3.jpg --><div class="tag"><svg><use href="#img"/></svg>Проект 03</div></div><div class="area"><span>[ 0 000 ]</span> м²</div><h3>[ Название объекта ]</h3><div class="meta"><span>Алматы</span><span>[ Год ]</span></div></article>
-      <article class="pcard reveal" data-d="4"><div class="ph"><!-- images/projects/4.jpg --><div class="tag"><svg><use href="#img"/></svg>Проект 04</div></div><div class="area"><span>[ 0 000 ]</span> м²</div><h3>[ Название объекта ]</h3><div class="meta"><span>Алматы</span><span>[ Год ]</span></div></article>
-      <article class="pcard reveal" data-d="4"><div class="ph"><!-- images/projects/5.jpg --><div class="tag"><svg><use href="#img"/></svg>Проект 05</div></div><div class="area"><span>[ 0 000 ]</span> м²</div><h3>[ Название объекта ]</h3><div class="meta"><span>Алматы</span><span>[ Год ]</span></div></article>
-      <article class="pcard reveal" data-d="4"><div class="ph"><!-- images/projects/6.jpg --><div class="tag"><svg><use href="#img"/></svg>Проект 06</div></div><div class="area"><span>[ 0 000 ]</span> м²</div><h3>[ Название объекта ]</h3><div class="meta"><span>Алматы</span><span>[ Год ]</span></div></article>
+    <div class="chips reveal" data-d="1">
+      <button class="on" data-f="all">Все</button><button data-f="build">Строятся</button><button data-f="done">Реализованные</button>
+    </div>
+    <div class="plist" id="plist">
+      <article class="pc reveal" data-d="1" data-status="build">
+        <div class="pc-img ph"><!-- images/building/1.jpg --><div class="tag"><svg><use href="#img"/></svg>Фото / визуализация</div><div class="pills"><span class="p-type">[ Тип объекта ]</span><span class="p-st build"><i></i>Строится</span></div></div>
+        <div class="pc-body">
+          <h3>[ Название объекта ]</h3>
+          <p class="pc-addr">г. Алматы, [ адрес ]</p>
+          <div class="pc-row"><span class="g">[ 0 000 ] м²</span><i></i><span>[ _ ] этажей</span><i></i><span>Сдача [ _ кв. 202_ ]</span></div>
+          <div class="pc-btns"><a href="#contact">Подробнее</a><a class="w" href="https://wa.me/77000000000" target="_blank" rel="noopener">Узнать в WhatsApp</a></div>
+        </div>
+      </article>
+      <article class="pc reveal" data-d="2" data-status="build">
+        <div class="pc-img ph"><!-- images/building/2.jpg --><div class="tag"><svg><use href="#img"/></svg>Фото / визуализация</div><div class="pills"><span class="p-type">[ Тип объекта ]</span><span class="p-st build"><i></i>Строится</span></div></div>
+        <div class="pc-body">
+          <h3>[ Название объекта ]</h3>
+          <p class="pc-addr">г. Алматы, [ адрес ]</p>
+          <div class="pc-row"><span class="g">[ 0 000 ] м²</span><i></i><span>[ _ ] этажей</span><i></i><span>Сдача [ _ кв. 202_ ]</span></div>
+          <div class="pc-btns"><a href="#contact">Подробнее</a><a class="w" href="https://wa.me/77000000000" target="_blank" rel="noopener">Узнать в WhatsApp</a></div>
+        </div>
+      </article>
+      <article class="pc reveal" data-d="1" data-status="build">
+        <div class="pc-img ph"><!-- images/building/3.jpg --><div class="tag"><svg><use href="#img"/></svg>Фото / визуализация</div><div class="pills"><span class="p-type">[ Тип объекта ]</span><span class="p-st build"><i></i>Строится</span></div></div>
+        <div class="pc-body">
+          <h3>[ Название объекта ]</h3>
+          <p class="pc-addr">г. Алматы, [ адрес ]</p>
+          <div class="pc-row"><span class="g">[ 0 000 ] м²</span><i></i><span>[ _ ] этажей</span><i></i><span>Сдача [ _ кв. 202_ ]</span></div>
+          <div class="pc-btns"><a href="#contact">Подробнее</a><a class="w" href="https://wa.me/77000000000" target="_blank" rel="noopener">Узнать в WhatsApp</a></div>
+        </div>
+      </article>
+      <article class="pc reveal" data-d="1" data-status="done">
+        <div class="pc-img ph"><!-- images/projects/1.jpg --><div class="tag"><svg><use href="#img"/></svg>Фото / визуализация</div><div class="pills"><span class="p-type">[ Тип объекта ]</span><span class="p-st done">Сдан</span></div></div>
+        <div class="pc-body">
+          <h3>[ Название объекта ]</h3>
+          <p class="pc-addr">г. Алматы, [ адрес ]</p>
+          <div class="pc-row"><span class="g">[ 0 000 ] м²</span><i></i><span>[ _ ] этажей</span><i></i><span>[ 202_ ]</span></div>
+          <div class="pc-btns"><a href="#contact">Подробнее</a><a class="w" href="https://wa.me/77000000000" target="_blank" rel="noopener">Узнать в WhatsApp</a></div>
+        </div>
+      </article>
+      <article class="pc reveal" data-d="2" data-status="done">
+        <div class="pc-img ph"><!-- images/projects/2.jpg --><div class="tag"><svg><use href="#img"/></svg>Фото / визуализация</div><div class="pills"><span class="p-type">[ Тип объекта ]</span><span class="p-st done">Сдан</span></div></div>
+        <div class="pc-body">
+          <h3>[ Название объекта ]</h3>
+          <p class="pc-addr">г. Алматы, [ адрес ]</p>
+          <div class="pc-row"><span class="g">[ 0 000 ] м²</span><i></i><span>[ _ ] этажей</span><i></i><span>[ 202_ ]</span></div>
+          <div class="pc-btns"><a href="#contact">Подробнее</a><a class="w" href="https://wa.me/77000000000" target="_blank" rel="noopener">Узнать в WhatsApp</a></div>
+        </div>
+      </article>
+      <article class="pc reveal" data-d="1" data-status="done">
+        <div class="pc-img ph"><!-- images/projects/3.jpg --><div class="tag"><svg><use href="#img"/></svg>Фото / визуализация</div><div class="pills"><span class="p-type">[ Тип объекта ]</span><span class="p-st done">Сдан</span></div></div>
+        <div class="pc-body">
+          <h3>[ Название объекта ]</h3>
+          <p class="pc-addr">г. Алматы, [ адрес ]</p>
+          <div class="pc-row"><span class="g">[ 0 000 ] м²</span><i></i><span>[ _ ] этажей</span><i></i><span>[ 202_ ]</span></div>
+          <div class="pc-btns"><a href="#contact">Подробнее</a><a class="w" href="https://wa.me/77000000000" target="_blank" rel="noopener">Узнать в WhatsApp</a></div>
+        </div>
+      </article>
+      <article class="pc reveal" data-d="2" data-status="done">
+        <div class="pc-img ph"><!-- images/projects/4.jpg --><div class="tag"><svg><use href="#img"/></svg>Фото / визуализация</div><div class="pills"><span class="p-type">[ Тип объекта ]</span><span class="p-st done">Сдан</span></div></div>
+        <div class="pc-body">
+          <h3>[ Название объекта ]</h3>
+          <p class="pc-addr">г. Алматы, [ адрес ]</p>
+          <div class="pc-row"><span class="g">[ 0 000 ] м²</span><i></i><span>[ _ ] этажей</span><i></i><span>[ 202_ ]</span></div>
+          <div class="pc-btns"><a href="#contact">Подробнее</a><a class="w" href="https://wa.me/77000000000" target="_blank" rel="noopener">Узнать в WhatsApp</a></div>
+        </div>
+      </article>
     </div>
 
     <div class="num reveal" style="margin-top:90px">03 — Видео</div>
@@ -635,27 +721,10 @@ footer{background:var(--ivory);padding:40px 0 28px}
   </div>
 </section>
 
-<!-- СТРОЯЩИЕСЯ ОБЪЕКТЫ -->
-<section class="pad deep" id="building">
-  <div class="container">
-    <div class="head">
-      <div>
-        <div class="num reveal">05 — Строятся сейчас</div>
-        <h2 class="h2 split" data-split>Будущие <em>объекты</em></h2>
-      </div>
-    </div>
-    <div class="build-grid">
-      <article class="bcard reveal" data-d="1"><div class="ph"><!-- images/building/1.jpg --><div class="tag"><svg><use href="#img"/></svg>Объект 01<small>Фото или визуализация</small></div><span class="status"><i></i>Строится</span></div><div class="body"><div class="area"><span>[ 0 000 ]</span> м²</div><h3>[ Название объекта ]</h3><div class="meta"><span>Алматы</span><span>Сдача: [ 202_ ]</span></div></div></article>
-      <article class="bcard reveal" data-d="2"><div class="ph"><!-- images/building/2.jpg --><div class="tag"><svg><use href="#img"/></svg>Объект 02<small>Фото или визуализация</small></div><span class="status"><i></i>Строится</span></div><div class="body"><div class="area"><span>[ 0 000 ]</span> м²</div><h3>[ Название объекта ]</h3><div class="meta"><span>Алматы</span><span>Сдача: [ 202_ ]</span></div></div></article>
-      <article class="bcard reveal" data-d="3"><div class="ph"><!-- images/building/3.jpg --><div class="tag"><svg><use href="#img"/></svg>Объект 03<small>Фото или визуализация</small></div><span class="status"><i></i>Строится</span></div><div class="body"><div class="area"><span>[ 0 000 ]</span> м²</div><h3>[ Название объекта ]</h3><div class="meta"><span>Алматы</span><span>Сдача: [ 202_ ]</span></div></div></article>
-    </div>
-  </div>
-</section>
-
 <!-- КАРТА -->
 <section class="world pad">
   <div class="container">
-    <div class="num reveal">06 — География</div>
+    <div class="num reveal">05 — География</div>
     <h2 class="h2 split" data-split>From Central Asia <em>to the World</em></h2>
     <div class="world-box kzbox reveal zoom">
       <canvas id="kz"></canvas>
@@ -681,7 +750,7 @@ footer{background:var(--ivory);padding:40px 0 28px}
   <div class="container">
     <div class="head">
       <div>
-        <div class="num reveal">07 — Структура</div>
+        <div class="num reveal">06 — Структура</div>
         <h2 class="h2 split" data-split>TERRA <em>Holding</em> Structure</h2>
       </div>
     </div>
@@ -700,7 +769,7 @@ footer{background:var(--ivory);padding:40px 0 28px}
 <!-- КОНТАКТЫ -->
 <section class="contact pad" id="contact">
   <div class="container">
-    <div class="num reveal" style="justify-content:center">08 — Контакты</div>
+    <div class="num reveal" style="justify-content:center">07 — Контакты</div>
     <h2 class="big split" data-split>Будущее <em>с нами</em></h2>
     <div class="kz reveal" data-d="1">Болашақ бізбен бірге</div>
     <div class="addr reveal" data-d="2"><span><b>Офис 01</b>мкр. Жетысу-4, 18а</span><span><b>Офис 02</b>пр. Аль-Фараби, 100</span></div>
@@ -839,13 +908,15 @@ addEventListener('scroll',()=>{
   bar.style.width=(y/h*100)+'%';
 },{passive:true});
 
-/* ---------- Слайдер ---------- */
-const sl=document.getElementById('slider');
-document.querySelectorAll('[data-sl]').forEach(b=>b.onclick=()=>sl.scrollBy({left:+b.dataset.sl*(sl.querySelector('.pcard').offsetWidth+22),behavior:'smooth'}));
-let down=false,sx=0,sl0=0;
-sl.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;down=true;sx=e.clientX;sl0=sl.scrollLeft;sl.classList.add('drag')});
-addEventListener('pointerup',()=>{down=false;sl.classList.remove('drag')});
-addEventListener('pointermove',e=>{if(down)sl.scrollLeft=sl0-(e.clientX-sx)});
+/* ---------- Фильтр проектов ---------- */
+document.querySelectorAll('.chips button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.chips button').forEach(x=>x.classList.toggle('on',x===b));
+  document.querySelectorAll('.pc').forEach(c=>{
+    const show=b.dataset.f==='all'||c.dataset.status===b.dataset.f;
+    c.classList.toggle('hide',!show);
+    if(show){c.classList.remove('pop');void c.offsetWidth;c.classList.add('pop');}
+  });
+});
 
 /* ---------- Карта Казахстана с Алматы ---------- */
 (function(){

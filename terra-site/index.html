@@ -194,7 +194,10 @@ p.lead{font-size:clamp(15px,1.4vw,17px);color:var(--text-dim);max-width:520px}
 .sl-btns button{width:50px;height:50px;border:1px solid var(--line);background:none;color:var(--ivory);cursor:pointer;font-size:18px;transition:.3s}
 .sl-btns button:hover{background:var(--gold);border-color:var(--gold);color:var(--navy)}
 .videos{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(14px,4vw,48px);margin-top:70px;max-width:680px;margin-inline:auto}
-.videos .ph{aspect-ratio:3/5}
+.videos .ph{aspect-ratio:9/16;cursor:pointer}
+.ph.vid::before{z-index:1;pointer-events:none}.ph.vid .tag{z-index:2;transition:opacity .4s}.ph.vid::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(5,8,15,.55),transparent 55%);z-index:1;pointer-events:none;transition:opacity .4s}
+.ph.vid .play{background:rgba(5,8,15,.55);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}.ph.vid .tag{text-shadow:0 1px 6px rgba(0,0,0,.8)}
+.ph.vid.on .tag,.ph.vid.on::after,.ph.vid.on::before{opacity:0;pointer-events:none}.ph.vid.on::before{animation:none}
 .videos .ph{border:3px solid var(--gold);background:#05080f;box-shadow:0 0 0 1px rgba(198,163,106,.25),0 20px 50px rgba(0,0,0,.35)}
 .play{position:relative;width:74px;height:74px;border-radius:50%;border:1px solid var(--gold);display:grid;place-items:center;margin-bottom:6px}
 .play::after{content:"";position:absolute;inset:-1px;border-radius:50%;border:1px solid var(--gold);animation:ping 2s infinite}
@@ -732,11 +735,10 @@ footer{background:var(--ivory);padding:40px 0 28px}
 
     <div class="num reveal" style="margin-top:90px">03 — Видео</div>
     <div class="videos">
-      <!-- videos/1.mp4 … videos/4.mp4 -->
-      <div class="v reveal zoom"><div class="ph"><div class="tag"><span class="play"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span>Видео 01</div></div></div>
-      <div class="v reveal zoom" data-d="1"><div class="ph"><div class="tag"><span class="play"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span>Видео 02</div></div></div>
-      <div class="v reveal zoom"><div class="ph"><div class="tag"><span class="play"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span>Видео 03</div></div></div>
-      <div class="v reveal zoom" data-d="1"><div class="ph"><div class="tag"><span class="play"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span>Видео 04</div></div></div>
+      <div class="v reveal zoom"><div class="ph vid"><video src="videos/1.mp4" poster="videos/1.jpg" preload="none" playsinline loop></video><div class="tag"><span class="play"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span>Видео 01</div></div></div>
+      <div class="v reveal zoom" data-d="1"><div class="ph vid"><video src="videos/2.mp4" poster="videos/2.jpg" preload="none" playsinline loop></video><div class="tag"><span class="play"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span>Видео 02</div></div></div>
+      <div class="v reveal zoom"><div class="ph vid"><video src="videos/3.mp4" poster="videos/3.jpg" preload="none" playsinline loop></video><div class="tag"><span class="play"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span>Видео 03</div></div></div>
+      <div class="v reveal zoom" data-d="1"><div class="ph vid"><video src="videos/4.mp4" poster="videos/4.jpg" preload="none" playsinline loop></video><div class="tag"><span class="play"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span>Видео 04</div></div></div>
     </div>
   </div>
 </section>
@@ -1057,6 +1059,18 @@ const PROJECTS=[{"id": "arena", "n": 6, "st": "done", "type": "Спорт · О�
 })();
 
 document.getElementById('yr').textContent=new Date().getFullYear();
+</script>
+<script>
+document.querySelectorAll('.ph.vid').forEach(function(box){
+  var v=box.querySelector('video');
+  box.addEventListener('click',function(e){
+    if(box.classList.contains('on')&&e.target===v)return;
+    document.querySelectorAll('.ph.vid video').forEach(function(o){if(o!==v&&!o.paused){o.pause();}});
+    v.controls=true;box.classList.add('on');v.play().catch(function(){});
+  });
+  v.addEventListener('pause',function(){if(v.currentTime<.2||v.ended){box.classList.remove('on');v.controls=false;}});
+  v.addEventListener('play',function(){document.querySelectorAll('.ph.vid video').forEach(function(o){if(o!==v)o.pause();});});
+});
 </script>
 </body>
 </html>

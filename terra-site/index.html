@@ -538,6 +538,44 @@ footer{background:var(--ivory);padding:40px 0 28px}
 .nav:not(.scrolled) ul a{color:rgba(245,241,232,.72)}
 .nav:not(.scrolled) ul a:hover{color:var(--ivory)}
 .nav:not(.scrolled) .cta{color:var(--gold)}
+
+/* ---------- REAL PROJECT CARDS + MODAL ---------- */
+.pc-img{display:block;width:100%;position:relative;overflow:hidden;border-radius:18px;aspect-ratio:16/10;border:0;padding:0;cursor:pointer;background:var(--ivory)}
+.pc-img img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.pc:hover .pc-img img{transform:scale(1.05)}
+.p-cnt{position:absolute;right:14px;bottom:14px;font-size:11px;font-weight:500;padding:6px 11px;border-radius:30px;background:rgba(10,22,40,.7);color:var(--ivory);backdrop-filter:blur(6px)}
+.pc-btns button{font:500 12px var(--sans);padding:12px 10px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--navy);cursor:pointer;transition:.3s}
+.pc-btns button:hover{border-color:var(--navy)}
+.pc-row{flex-wrap:nowrap}
+.pc-row span{overflow:hidden;text-overflow:ellipsis}
+.modal{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:16px;visibility:hidden;opacity:0;transition:opacity .4s,visibility .4s}
+.modal.open{visibility:visible;opacity:1}
+.m-back{position:absolute;inset:0;background:rgba(10,22,40,.72);backdrop-filter:blur(6px)}
+.m-box{position:relative;width:min(1100px,100%);max-height:calc(100svh - 32px);overflow:auto;background:var(--paper);border-radius:24px;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);transform:translateY(30px) scale(.98);transition:transform .5s var(--ease)}
+.modal.open .m-box{transform:none}
+.m-x{position:absolute;top:12px;right:12px;z-index:3;width:40px;height:40px;border-radius:50%;border:0;background:#fff;color:var(--navy);font-size:24px;line-height:1;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.15)}
+.m-gal{position:relative;background:var(--deep);display:flex;flex-direction:column;min-width:0}
+.m-gal>img{width:100%;aspect-ratio:4/3;object-fit:contain;background:var(--deep)}
+.m-gal>img.fade{animation:mfade .5s ease}
+@keyframes mfade{from{opacity:.2}to{opacity:1}}
+.m-nav{position:absolute;top:calc((100% - 74px)/2);transform:translateY(-50%);width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,255,255,.9);color:var(--navy);font-size:24px;cursor:pointer}
+.m-nav.prev{left:12px}.m-nav.next{right:12px}
+.m-thumbs{display:flex;gap:6px;padding:10px;overflow-x:auto;scrollbar-width:none}
+.m-thumbs button{flex:0 0 72px;height:54px;padding:0;border:2px solid transparent;border-radius:8px;overflow:hidden;cursor:pointer;opacity:.55;transition:.3s;background:none}
+.m-thumbs button.on{border-color:var(--gold);opacity:1}
+.m-thumbs img{width:100%;height:100%;object-fit:cover}
+.m-info{padding:30px 28px}
+.m-info .pills{position:static;margin-bottom:16px}
+.m-info .p-type{background:var(--ivory)}
+.m-info h3{font-family:var(--serif);font-weight:400;font-size:clamp(24px,2.4vw,30px);line-height:1.15}
+.m-desc{font-size:14px;color:rgba(14,31,58,.78);margin:16px 0 20px}
+.m-facts{border-top:1px solid var(--line)}
+.m-facts div{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid var(--line);font-size:13px}
+.m-facts dt{color:var(--text-dim)}
+.m-facts dd{text-align:right;font-weight:500}
+.m-cta{display:block;text-align:center;margin-top:22px;padding:14px;border-radius:12px;background:var(--navy);color:var(--ivory);font-size:13px;font-weight:500;transition:.3s}
+.m-cta:hover{background:var(--gold);color:var(--navy)}
+@media(max-width:820px){.m-box{grid-template-columns:minmax(0,1fr)}.m-info{padding:22px 20px 26px}}
 </style>
 </head>
 <body>
@@ -636,67 +674,40 @@ footer{background:var(--ivory);padding:40px 0 28px}
       <button class="on" data-f="all">Все</button><button data-f="build">Строятся</button><button data-f="done">Реализованные</button>
     </div>
     <div class="plist" id="plist">
-      <article class="pc reveal" data-d="1" data-status="build">
-        <div class="pc-img ph"><!-- images/building/1.jpg --><div class="tag"><svg><use href="#img"/></svg>Фото / визуализация</div><div class="pills"><span class="p-type">[ Тип объекта ]</span><span class="p-st build"><i></i>Строится</span></div></div>
+      <article class="pc reveal" data-d="1" data-status="done" data-p="0">
+        <button class="pc-img" data-open="0" aria-label="Открыть фото: Спортивно-образовательная арена"><img src="images/arena/1.jpg" alt="Спортивно-образовательная арена" loading="lazy"><div class="pills"><span class="p-type">Спорт · Общественное пространство</span><span class="p-st done">Сдан</span></div><span class="p-cnt">6 фото</span></button>
         <div class="pc-body">
-          <h3>[ Название объекта ]</h3>
-          <p class="pc-addr">г. Алматы, [ адрес ]</p>
-          <div class="pc-row"><span class="g">[ 0 000 ] м²</span><i></i><span>[ _ ] этажей</span><i></i><span>Сдача [ _ кв. 202_ ]</span></div>
-          <div class="pc-btns"><a href="#contact">Подробнее</a><a class="w" href="https://wa.me/77000000000" target="_blank" rel="noopener">Узнать в WhatsApp</a></div>
+          <h3>Спортивно-образовательная арена</h3>
+          <p class="pc-addr">г. Алматы, набережная реки Есентай</p>
+          <div class="pc-row"><span class="g">до 200 мест</span><i></i><span>каркас 6 м</span><i></i><span>Сдан</span></div>
+          <div class="pc-btns"><button data-open="0">Подробнее</button><a class="w" href="https://wa.me/77000000000" target="_blank" rel="noopener">Узнать в WhatsApp</a></div>
         </div>
       </article>
-      <article class="pc reveal" data-d="2" data-status="build">
-        <div class="pc-img ph"><!-- images/building/2.jpg --><div class="tag"><svg><use href="#img"/></svg>Фото / визуализация</div><div class="pills"><span class="p-type">[ Тип объекта ]</span><span class="p-st build"><i></i>Строится</span></div></div>
+      <article class="pc reveal" data-d="2" data-status="done" data-p="1">
+        <button class="pc-img" data-open="1" aria-label="Открыть фото: Центр устойчивого развития"><img src="images/college/1.jpg" alt="Центр устойчивого развития" loading="lazy"><div class="pills"><span class="p-type">Образование</span><span class="p-st done">Сдан</span></div><span class="p-cnt">5 фото</span></button>
         <div class="pc-body">
-          <h3>[ Название объекта ]</h3>
-          <p class="pc-addr">г. Алматы, [ адрес ]</p>
-          <div class="pc-row"><span class="g">[ 0 000 ] м²</span><i></i><span>[ _ ] этажей</span><i></i><span>Сдача [ _ кв. 202_ ]</span></div>
-          <div class="pc-btns"><a href="#contact">Подробнее</a><a class="w" href="https://wa.me/77000000000" target="_blank" rel="noopener">Узнать в WhatsApp</a></div>
+          <h3>Центр устойчивого развития</h3>
+          <p class="pc-addr">г. Алматы, Алмалинский р-н, ул. Сейфуллина, 467в</p>
+          <div class="pc-row"><span class="g">736 м²</span><i></i><span>2 этажа</span><i></i><span>Сдан</span></div>
+          <div class="pc-btns"><button data-open="1">Подробнее</button><a class="w" href="https://wa.me/77000000000" target="_blank" rel="noopener">Узнать в WhatsApp</a></div>
         </div>
       </article>
-      <article class="pc reveal" data-d="1" data-status="build">
-        <div class="pc-img ph"><!-- images/building/3.jpg --><div class="tag"><svg><use href="#img"/></svg>Фото / визуализация</div><div class="pills"><span class="p-type">[ Тип объекта ]</span><span class="p-st build"><i></i>Строится</span></div></div>
+      <article class="pc reveal" data-d="1" data-status="build" data-p="2">
+        <button class="pc-img" data-open="2" aria-label="Открыть фото: Студенческое общежитие на 1 000 мест"><img src="images/dorm/1.jpg" alt="Студенческое общежитие на 1 000 мест" loading="lazy"><div class="pills"><span class="p-type">Жилая недвижимость</span><span class="p-st build"><i></i>Строится</span></div><span class="p-cnt">6 фото</span></button>
         <div class="pc-body">
-          <h3>[ Название объекта ]</h3>
-          <p class="pc-addr">г. Алматы, [ адрес ]</p>
-          <div class="pc-row"><span class="g">[ 0 000 ] м²</span><i></i><span>[ _ ] этажей</span><i></i><span>Сдача [ _ кв. 202_ ]</span></div>
-          <div class="pc-btns"><a href="#contact">Подробнее</a><a class="w" href="https://wa.me/77000000000" target="_blank" rel="noopener">Узнать в WhatsApp</a></div>
+          <h3>Студенческое общежитие на 1 000 мест</h3>
+          <p class="pc-addr">г. Алматы, ул. Масанчи / Айтеке би, кампус ЖенПУ</p>
+          <div class="pc-row"><span class="g">11 000–12 000 м²</span><i></i><span>10–12 этажей</span><i></i><span>Строится</span></div>
+          <div class="pc-btns"><button data-open="2">Подробнее</button><a class="w" href="https://wa.me/77000000000" target="_blank" rel="noopener">Узнать в WhatsApp</a></div>
         </div>
       </article>
-      <article class="pc reveal" data-d="1" data-status="done">
-        <div class="pc-img ph"><!-- images/projects/1.jpg --><div class="tag"><svg><use href="#img"/></svg>Фото / визуализация</div><div class="pills"><span class="p-type">[ Тип объекта ]</span><span class="p-st done">Сдан</span></div></div>
+      <article class="pc reveal" data-d="2" data-status="build" data-p="3">
+        <button class="pc-img" data-open="3" aria-label="Открыть фото: Торговая галерея на пр. Алатау"><img src="images/commercial/1.jpg" alt="Торговая галерея на пр. Алатау" loading="lazy"><div class="pills"><span class="p-type">Коммерческая недвижимость</span><span class="p-st build"><i></i>Строится</span></div><span class="p-cnt">6 фото</span></button>
         <div class="pc-body">
-          <h3>[ Название объекта ]</h3>
-          <p class="pc-addr">г. Алматы, [ адрес ]</p>
-          <div class="pc-row"><span class="g">[ 0 000 ] м²</span><i></i><span>[ _ ] этажей</span><i></i><span>[ 202_ ]</span></div>
-          <div class="pc-btns"><a href="#contact">Подробнее</a><a class="w" href="https://wa.me/77000000000" target="_blank" rel="noopener">Узнать в WhatsApp</a></div>
-        </div>
-      </article>
-      <article class="pc reveal" data-d="2" data-status="done">
-        <div class="pc-img ph"><!-- images/projects/2.jpg --><div class="tag"><svg><use href="#img"/></svg>Фото / визуализация</div><div class="pills"><span class="p-type">[ Тип объекта ]</span><span class="p-st done">Сдан</span></div></div>
-        <div class="pc-body">
-          <h3>[ Название объекта ]</h3>
-          <p class="pc-addr">г. Алматы, [ адрес ]</p>
-          <div class="pc-row"><span class="g">[ 0 000 ] м²</span><i></i><span>[ _ ] этажей</span><i></i><span>[ 202_ ]</span></div>
-          <div class="pc-btns"><a href="#contact">Подробнее</a><a class="w" href="https://wa.me/77000000000" target="_blank" rel="noopener">Узнать в WhatsApp</a></div>
-        </div>
-      </article>
-      <article class="pc reveal" data-d="1" data-status="done">
-        <div class="pc-img ph"><!-- images/projects/3.jpg --><div class="tag"><svg><use href="#img"/></svg>Фото / визуализация</div><div class="pills"><span class="p-type">[ Тип объекта ]</span><span class="p-st done">Сдан</span></div></div>
-        <div class="pc-body">
-          <h3>[ Название объекта ]</h3>
-          <p class="pc-addr">г. Алматы, [ адрес ]</p>
-          <div class="pc-row"><span class="g">[ 0 000 ] м²</span><i></i><span>[ _ ] этажей</span><i></i><span>[ 202_ ]</span></div>
-          <div class="pc-btns"><a href="#contact">Подробнее</a><a class="w" href="https://wa.me/77000000000" target="_blank" rel="noopener">Узнать в WhatsApp</a></div>
-        </div>
-      </article>
-      <article class="pc reveal" data-d="2" data-status="done">
-        <div class="pc-img ph"><!-- images/projects/4.jpg --><div class="tag"><svg><use href="#img"/></svg>Фото / визуализация</div><div class="pills"><span class="p-type">[ Тип объекта ]</span><span class="p-st done">Сдан</span></div></div>
-        <div class="pc-body">
-          <h3>[ Название объекта ]</h3>
-          <p class="pc-addr">г. Алматы, [ адрес ]</p>
-          <div class="pc-row"><span class="g">[ 0 000 ] м²</span><i></i><span>[ _ ] этажей</span><i></i><span>[ 202_ ]</span></div>
-          <div class="pc-btns"><a href="#contact">Подробнее</a><a class="w" href="https://wa.me/77000000000" target="_blank" rel="noopener">Узнать в WhatsApp</a></div>
+          <h3>Торговая галерея на пр. Алатау</h3>
+          <p class="pc-addr">г. Алматы, Наурызбайский р-н, пр. Алатау / ул. Толе би</p>
+          <div class="pc-row"><span class="g">участок 20 соток</span><i></i><span>1 этаж · 4 м</span><i></i><span>Строится</span></div>
+          <div class="pc-btns"><button data-open="3">Подробнее</button><a class="w" href="https://wa.me/77000000000" target="_blank" rel="noopener">Узнать в WhatsApp</a></div>
         </div>
       </article>
     </div>
@@ -827,6 +838,28 @@ footer{background:var(--ivory);padding:40px 0 28px}
     <div class="copy"><span>© <span id="yr">2026</span> TERRA Construction Kazakhstan</span><span>Будущее с нами · The future is with us</span></div>
   </div>
 </footer>
+
+
+<!-- Окно проекта -->
+<div class="modal" id="modal" aria-hidden="true">
+  <div class="m-back" data-close></div>
+  <div class="m-box" role="dialog" aria-modal="true" aria-labelledby="m-title">
+    <button class="m-x" data-close aria-label="Закрыть">×</button>
+    <div class="m-gal">
+      <img id="m-img" alt="">
+      <button class="m-nav prev" aria-label="Назад">‹</button><button class="m-nav next" aria-label="Вперёд">›</button>
+      <div class="m-thumbs" id="m-thumbs"></div>
+    </div>
+    <div class="m-info">
+      <div class="pills" id="m-pills"></div>
+      <h3 id="m-title"></h3>
+      <p class="pc-addr" id="m-addr"></p>
+      <p class="m-desc" id="m-desc"></p>
+      <dl class="m-facts" id="m-facts"></dl>
+      <a class="m-cta" href="https://wa.me/77000000000" target="_blank" rel="noopener">Узнать в WhatsApp</a>
+    </div>
+  </div>
+</div>
 
 <a class="fab" id="fab" href="https://wa.me/77000000000" target="_blank" rel="noopener" aria-label="WhatsApp"><svg><use href="#wa"/></svg></a>
 
@@ -997,6 +1030,32 @@ document.querySelectorAll('.chips button').forEach(b=>b.onclick=()=>{
   new IntersectionObserver(es=>{if(es[0].isIntersecting)visible=true},{threshold:.25}).observe(c);
   addEventListener('resize',setup);setup();requestAnimationFrame(draw);
   if(document.fonts)document.fonts.ready.then(setup);
+})();
+
+/* ---------- Окно проекта с галереей ---------- */
+const PROJECTS=[{"id": "arena", "n": 6, "st": "done", "type": "Спорт · Общественное пространство", "title": "Спортивно-образовательная арена", "addr": "г. Алматы, набережная реки Есентай", "desc": "Открытая многофункциональная арена в парковой зоне вдоль реки Есентай с видом на Заилийский Алатау. Игровое поле, беговое кольцо, корт для бадминтона, два амфитеатра и мембранный навес. Вечером — LED-подсветка, на время концертов — сборная сцена.", "facts": [["Вместимость", "120 мест, до 200 на мероприятиях"], ["Каркас", "гнутая стальная труба, высота 6 000 мм"], ["Покрытие", "бесшовное антитравматичное резиновое"], ["Назначение", "спорт, обучение, концерты, фестивали"]]}, {"id": "college", "n": 5, "st": "done", "type": "Образование", "title": "Центр устойчивого развития", "addr": "г. Алматы, Алмалинский р-н, ул. Сейфуллина, 467в", "desc": "Новое здание на территории Алматинского колледжа технологий и флористики: выставочный холл, STEAM-кабинет, кабинет робототехники, лаборатория и школьная теплица. Фасад — деревянные ламели и мятные панели.", "facts": [["Общая площадь", "736 м²"], ["Этажность", "2 этажа"], ["Помещения", "выставочный холл, STEAM, робототехника"], ["Инженерия", "централизованные сети города"]]}, {"id": "dorm", "n": 6, "st": "build", "type": "Жилая недвижимость", "title": "Студенческое общежитие на 1 000 мест", "addr": "г. Алматы, ул. Масанчи / Айтеке би, кампус ЖенПУ", "desc": "Современное общежитие уровня 3★ отеля на месте старого здания ЖенПУ. Блоки на 3–4 человека с санузлом, столовая, спортзал, прачечная, библиотека, а на первом этаже — холл, коворкинг и коммерция.", "facts": [["Вместимость", "≈ 1 000 студентов"], ["Общая площадь", "11 000–12 000 м²"], ["Этажность", "10–12 этажей + подвал"], ["Участок", "≈ 28 соток, 1-я линия ул. Масанчи"]]}, {"id": "commercial", "n": 6, "st": "build", "type": "Коммерческая недвижимость", "title": "Торговая галерея на пр. Алатау", "addr": "г. Алматы, Наурызбайский р-н, пр. Алатау / ул. Толе би", "desc": "Торговая галерея из лёгкого металлокаркаса на первой линии проспекта, напротив жилого комплекса. Модульные секции с отдельными входами и витринами — под супермаркет, кафе или аптеку.", "facts": [["Участок", "20 соток, вдоль проспекта 103 + 50 м"], ["Конструктив", "ЛСТК, 1 этаж, высота 4 м"], ["Фасад", "под травертин, витринное остекление"], ["Парковка", "между проспектом и зданием"]]}];
+(function(){
+  const m=document.getElementById('modal'),img=document.getElementById('m-img'),th=document.getElementById('m-thumbs');
+  let cur=null,idx=0;
+  const show=i=>{idx=(i+cur.n)%cur.n;img.src=`images/${cur.id}/${idx+1}.jpg`;img.alt=cur.title;img.classList.remove('fade');void img.offsetWidth;img.classList.add('fade');th.querySelectorAll('button').forEach((b,j)=>b.classList.toggle('on',j===idx));};
+  const open=k=>{
+    cur=PROJECTS[k];
+    document.getElementById('m-title').textContent=cur.title;
+    document.getElementById('m-addr').textContent=cur.addr;
+    document.getElementById('m-desc').textContent=cur.desc;
+    document.getElementById('m-pills').innerHTML=`<span class="p-type">${cur.type}</span>`+(cur.st==='done'?'<span class="p-st done">Сдан</span>':'<span class="p-st build"><i></i>Строится</span>');
+    document.getElementById('m-facts').innerHTML=cur.facts.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
+    th.innerHTML=Array.from({length:cur.n},(_,j)=>`<button aria-label="Фото ${j+1}"><img src="images/${cur.id}/${j+1}.jpg" alt="" loading="lazy"></button>`).join('');
+    th.querySelectorAll('button').forEach((b,j)=>b.onclick=()=>show(j));
+    show(0);m.classList.add('open');m.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';
+  };
+  const close=()=>{m.classList.remove('open');m.setAttribute('aria-hidden','true');document.body.style.overflow='';};
+  document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>open(+b.dataset.open));
+  m.querySelectorAll('[data-close]').forEach(b=>b.onclick=close);
+  m.querySelector('.prev').onclick=()=>show(idx-1);m.querySelector('.next').onclick=()=>show(idx+1);
+  addEventListener('keydown',e=>{if(!m.classList.contains('open'))return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')show(idx-1);if(e.key==='ArrowRight')show(idx+1);});
+  let x0=null;img.addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});
+  img.addEventListener('touchend',e=>{if(x0===null)return;const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>40)show(idx+(d<0?1:-1));x0=null;});
 })();
 
 document.getElementById('yr').textContent=new Date().getFullYear();
